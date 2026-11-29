@@ -1,0 +1,108 @@
+version: v0.4
+project:
+  name: Resolution of Holland's problems on Bloch functions and singular Zygmund measures
+  description: >-
+    One even atomless singular probability measure has nonnegative Fourier coefficients, vanishing
+    dyadic block sums, a little-Zygmund primitive and a little-Bloch Herglotz transform outside H².
+    Its positive Fourier coefficients have divergent square sum and summable q-powers for every
+    q > 2. This answers 8.13 affirmatively and disproves 5.69(a) (Theorem 1.1). Theorem 1.2 answers
+    5.69(b) affirmatively with the explicit quartic bound (constant 48) and gives the q > 3 and
+    logarithmically weighted cubic bounds for Bloch functions with positive real part and arbitrary
+    complex Taylor coefficients. Theorem 1.3 gives local dyadic weak-l² counting estimates, global
+    power and log-weighted summability bounds, double-logarithmic partial square-sum growth (with
+    little-o refinement under vanishing dyadic sums), and characterizes which decreasing dyadic
+    envelopes force square summability for every probability measure with nonnegative Fourier
+    coefficients.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.CA
+  - math.CV
+  msc2020:
+  - 30H30
+  - 42A16
+  - 42A32
+  - 26A16
+sources:
+- title: Resolution of Holland's (1977, 1984) problems on Bloch functions and singular Zygmund measures
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24642950
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24642950
+  relationship: formalizes
+- title: Resolution of Holland's (1977, 1984) problems on Bloch functions and singular Zygmund measures,
+    and other miscellanea
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24642946
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24642946
+  relationship: background
+status:
+  scope: >-
+    All ten clauses of Theorems 1.1(i)-(iii), 1.2(i)-(iii), and 1.3(i)-(iv) are proved
+    unconditionally in Lean 4.36.0 from the three standard axioms alone (propext, Quot.sound,
+    Classical.choice) with zero sorry. Posted v1.00 editions: Focused 19-page PDF
+    (10.5281/zenodo.24642950, concept 10.5281/zenodo.24642949, MD5 856678bf2e4051670c92e882928b103c;
+    Theorem 1.1 p. 3, Theorems 1.2-1.3 p. 4) and Expanded 79-page PDF (10.5281/zenodo.24642946,
+    concept 10.5281/zenodo.24642945, MD5 f1c745e4b4ed1855e0a477069566ca25; Theorem 1.1 pp. 3-4 with
+    clauses (i)-(iii) on p. 4, Theorems 1.2-1.3 p. 4). Note that lean/WHAT_TO_READ.md in v1.00 records
+    the earlier 19/78-page renders; all ten headline theorem clauses and the page-one Lean footnote
+    match byte-for-byte in both posted editions. In the wider library, the auxiliary radial-maximum
+    proof assumes nonnegative Fourier coefficients and a common finite upper bound on dyadic block sums.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI agents wrote Lean and carried out machine checks under the author's direction.
+fidelity:
+  divergences: All ten clauses of Theorems 1.1-1.3 match the published statements in both posted
+    v1.00 editions without added hypotheses. The circle is formalized as the period-one AddCircle 1
+    with Haar probability measure, while angular increments in the primitive and Zygmund second
+    differences are measured in radians so the paper's constants match verbatim.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Independent verification matched all ten clauses of Theorems 1.1-1.3 byte-for-byte against
+    both posted Zenodo PDFs (Focused MD5 856678bf2e4051670c92e882928b103c, Expanded MD5
+    f1c745e4b4ed1855e0a477069566ca25), cold-built the 119-module Lean 4.36.0 library, replayed all
+    118 modules declaring constants, verified the full safe export with six bundled checkers and
+    nanoda 0.4.32, and passed standard and paranoid comparator checks on the headline and auxiliary
+    selections.
+alignment:
+  namespace: Holland.Paper
+  statements:
+  - source: Theorem 1.1(i)-(iii) (Focused p. 3; Expanded pp. 3-4, clauses on p. 4)
+    lean: Holland.Paper.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+    note: Single even, atomless, Haar-singular probability measure with nonnegative Fourier
+      coefficients, vanishing dyadic sums, little-Zygmund primitive, positive-real little-Bloch
+      Herglotz transform outside H^2, divergent l^2 sum, and convergent l^q sums for every q > 2
+      (answers 8.13 affirmatively, disproves 5.69(a)).
+  - source: Theorem 1.2(i)-(iii) (Focused p. 4; Expanded p. 4)
+    lean: Holland.Paper.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+    note: Explicit quartic bound 48 M^2 u^2 (answers 5.69(b) affirmatively), explicit q > 3 bound,
+      and logarithmically weighted cubic bound for positive-real Bloch functions with arbitrary
+      complex Taylor coefficients.
+  - source: Theorem 1.3(i)-(iv) (Focused p. 4; Expanded p. 4)
+    lean: Holland.Paper.theorem_1_3
+    module: RegistryChallenge
+    status: proved
+    note: Local dyadic weak counting bound (constant 56, strict for finite collections), global q > 2
+      and log-weighted summability, double-logarithmic partial-energy growth (with little-o
+      refinement under vanishing dyadic sums), and exact decreasing dyadic-envelope criterion for
+      square summability.

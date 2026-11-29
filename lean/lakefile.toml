@@ -11,3 +11,11 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Holland"
+
+[[lean_lib]]
+name = "RegistryChallenge"
+roots = ["RegistryChallenge"]
+
+[[lean_lib]]
+name = "RegistrySolution"
+roots = ["RegistrySolution"]
