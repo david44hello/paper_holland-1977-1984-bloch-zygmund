@@ -1,0 +1,17 @@
+{
+  "challenge_module": "SingleSquareChallenge",
+  "solution_module": "Holland.Counterexample.ACWitness",
+  "theorem_names": [
+    "Holland.Counterexample.ACWitness.single_square",
+    "Holland.Counterexample.ACWitness.coeff_eq_density",
+    "Holland.Counterexample.ACWitness.g_norm"
+  ],
+  "definition_names": [
+    "Holland.Counterexample.ACWitness.g",
+    "Holland.Counterexample.ACWitness.G",
+    "Holland.Counterexample.ACWitness.P",
+    "Holland.Counterexample.ACWitness.scaled",
+    "Holland.Counterexample.ACWitness.ν"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

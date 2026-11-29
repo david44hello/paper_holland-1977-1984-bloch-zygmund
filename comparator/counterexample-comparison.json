@@ -1,0 +1,10 @@
+{
+  "challenge_module": "CounterexampleChallenge",
+  "solution_module": "Holland",
+  "theorem_names": [
+    "Holland.Counterexample.Construction.counterexample",
+    "Holland.Paper.theorem_1_1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

@@ -1,0 +1,47 @@
+{
+  "challenge_module": "HollandChallenge",
+  "solution_module": "HollandComparisonSolution",
+  "theorem_names": [
+    "Holland.Paper.theorem_1_2_i",
+    "Holland.Paper.theorem_1_2_ii",
+    "Holland.Paper.theorem_1_2_iii",
+    "Holland.Paper.theorem_1_2",
+    "Holland.Paper.theorem_1_3_i",
+    "Holland.Paper.theorem_1_3_ii",
+    "Holland.Paper.theorem_1_3_iii",
+    "Holland.Paper.theorem_1_3_iv",
+    "Holland.Paper.theorem_1_3",
+    "Holland.Paper.proposition_5_5",
+    "Holland.Estimates.Interpolation.hausdorff_young",
+    "Holland.Estimates.radial_circle_bound",
+    "Holland.Estimates.radial_circle_series",
+    "Holland.Estimates.radialMoment_gt",
+    "Holland.Estimates.envelope_forces_square",
+    "Holland.Counterexample.Localization.exists_localized",
+    "Holland.Counterexample.BlochConverse.bloch_iff",
+    "Holland.Counterexample.BlochConverse.littleBloch_iff",
+    "Holland.Counterexample.BlochConverse.seminorm_bounds",
+    "Holland.Counterexample.Envelope.harmonic_of_forcing",
+    "Holland.Counterexample.littleBloch_of_block_decay",
+    "Holland.Counterexample.probability_ext_fourier",
+    "Holland.Counterexample.herglotz_re_pos",
+    "Holland.Counterexample.herglotz_taylor",
+    "Holland.Counterexample.Construction.support_measure",
+    "Holland.Counterexample.Construction.tendsto_probabilities",
+    "Holland.Counterexample.Construction.blockSum_le_one",
+    "Holland.Counterexample.Construction.tendsto_blockSum_zero",
+    "Holland.Counterexample.Construction.nullSingleton_measure",
+    "Holland.Counterexample.Construction.not_summable_positiveCoeff_sq",
+    "Holland.Counterexample.Construction.measure_and_coefficients"
+  ],
+  "definition_names": [
+    "Holland.Counterexample.Localization.arc",
+    "Holland.Estimates.radialDensity",
+    "Holland.Estimates.radialMoment"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
