@@ -1,8 +1,28 @@
 # Resolution of Holland’s problems on Bloch functions and singular Zygmund measures
 
-The focused paper and its expanded companion share Theorems 1.1–1.3. The page references in the proof maps use the November 29, 2026 v1.00 editions. [Focused paper](https://doi.org/10.5281/zenodo.24642949) · [Expanded companion](https://doi.org/10.5281/zenodo.24642945)
+Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
 
-- [lean](lean/) contains the proofs, a reading guide and the verification command.
-- [comparator](comparator/) contains the independently written statements and configurations for comparing them with the proofs.
+## Paper & Registry (v2, December 20, 2026)
 
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+- **Focused paper (v2, 20 pages):** [paper/Goel_Holland_1977_1984_Bloch_Zygmund_v2.pdf](paper/Goel_Holland_1977_1984_Bloch_Zygmund_v2.pdf)
+- **Public LaTeX source (v2):** [paper/Goel_Holland_1977_1984_Bloch_Zygmund_v2.tex](paper/Goel_Holland_1977_1984_Bloch_Zygmund_v2.tex)
+- **Hexagon:** https://hexagonmath.org/2611.01351
+- **Zenodo (all versions):** https://doi.org/10.5281/zenodo.24642949
+- **Zenodo (v2):** https://doi.org/10.5281/zenodo.25457786
+- **Expanded companion:** https://doi.org/10.5281/zenodo.24642945
+- **Palomar Registry (`PALOMAR-2026-11-29-000094` v1):** https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000094&version=1 (anchored at tag [`v1.01`](https://github.com/david44hello/paper_holland-1977-1984-bloch-zygmund/tree/v1.01/lean))
+- **Cryptographic timestamp proofs:** [timestamps](https://github.com/david44hello/paper_holland-1977-1984-bloch-zygmund/tree/main/timestamps)
+
+Version v2 standardizes the front-page Lean verification wording and public chronology; the mathematics and Lean 4 formalization are unchanged. The focused paper and its expanded companion share Theorems 1.1–1.3; page references in the proof maps use the November 29, 2026 v1.00 editions.
+
+## What is in this repository
+
+- `paper/` — frozen PDF and standalone LaTeX source for version v2 (`Goel_Holland_1977_1984_Bloch_Zygmund_v2.pdf`, `Goel_Holland_1977_1984_Bloch_Zygmund_v2.tex`).
+- [lean/](lean/) — Lean 4 proofs (pinned at tag [`v1.00`](https://github.com/david44hello/paper_holland-1977-1984-bloch-zygmund/tree/v1.00/lean)), reading guide, and verification command.
+- [comparator/](comparator/) — independently written statements and configurations for comparing them with the proofs.
+- `SHA256SUMS` — SHA-256 checksums for the tracked repository files.
+
+## Licensing
+
+- `paper/`: Copyright (C) Dave Goel 2026–present. All rights reserved.
+- `lean/` and `comparator/`: Copyright (C) Dave Goel 2026–present. Licensed under the Apache License 2.0; see [LICENSE](LICENSE).
