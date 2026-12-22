@@ -1,0 +1,1521 @@
+\documentclass[10pt]{amsart}
+\usepackage{amssymb,amsmath,booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{afterpage}
+\usepackage[hmargin=0.74in,vmargin=0.58in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,patterns,positioning,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+
+\definecolor{holdsG}{HTML}{1B8A5A}
+\definecolor{holdsK}{HTML}{1B8A5A}
+\definecolor{failsR}{HTML}{C0392B}
+\definecolor{failsK}{HTML}{C0392B}
+\definecolor{failsBefore}{RGB}{236,170,166}
+\definecolor{unknownGr}{HTML}{D5D8DC}
+\definecolor{unknownK}{HTML}{D5D8DC}
+\definecolor{accentBlue}{HTML}{2471A3}
+\definecolor{accentAmber}{HTML}{D68910}
+
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{pdftitle={Resolution of Holland's (1977, 1984) problems on Bloch functions and singular Zygmund measures},pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\E}{\mathbb{E}}
+\newif\ifshortpaper
+\shortpapertrue
+\newcommand{\paperversion}{2}
+\newcommand{\paperdate}{December 20, 2026}
+\newcommand{\paperfirstdate}{November 29, 2026}
+
+\title[Holland's (1977, 1984) problems on Bloch functions and Zygmund measures]{Resolution of Holland's (1977, 1984) problems on Bloch functions and singular Zygmund measures}
+\author{Dave Goel}
+\gdef\fnone{\raggedright Expanded version, with further results~\cite{GoelExpanded}: \url{https://doi.org/10.5281/zenodo.24642945}\spacefactor=3000 }
+
+\skip\footins=7pt plus 11pt minus 3pt
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\AtBeginDocument{\abovedisplayskip=5pt plus 2pt minus 2pt \belowdisplayskip=5pt plus 2pt minus 2pt}
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_holland-1977-1984-bloch-zygmund/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-29, 10:23 UTC} --- v1.00: \href{https://doi.org/10.5281/zenodo.24642950}{doi:10.5281/zenodo.24642950} (latest \href{https://doi.org/10.5281/zenodo.24642949}{24642949}) $\cdot$ \href{https://github.com/david44hello/paper_holland-1977-1984-bloch-zygmund/tree/v1.00}{GitHub v1.00} $\cdot$ \href{https://hexagonmath.org/2611.01351}{Hexagon 2611.01351}
+\item \textbf{2026-12-20, 17:28 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25457786}{doi:10.5281/zenodo.25457786} $\cdot$ \href{https://github.com/david44hello/paper_holland-1977-1984-bloch-zygmund/tree/v2}{GitHub v2}
+\item \textbf{2026-12-22, 14:47 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25530994}{doi:10.5281/zenodo.25530994} $\cdot$ \href{https://github.com/david44hello/paper_holland-1977-1984-bloch-zygmund/tree/v3}{GitHub v3}
+\end{itemize}
+Expanded version, with further results~\cite{GoelExpanded}: \url{https://doi.org/10.5281/zenodo.24642945}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_holland-1977-1984-bloch-zygmund/tree/v1.00/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-11-29-000094} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000094&version=1} registers 3 selected statements, namely Theorems 1.1, 1.2, and 1.3, on tag \url{https://github.com/david44hello/paper_holland-1977-1984-bloch-zygmund/tree/v1.01/lean} ). All 36 checked statements (Theorems~1.1--1.3, Proposition~5.5, and supporting statements) are proved unconditionally using only Lean's three standard axioms.}
+\setcounter{footnote}{2}
+\vspace{-10pt}
+
+\begin{center}
+\footnotesize \href{https://doi.org/10.5281/zenodo.24642950}{November 29, 2026, 10:23 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/KMIYI.QGPOM}{mathpreprints.org/KMIYI.QGPOM}
+\end{center}
+
+\begin{abstract}
+We resolve two open problems of Finbarr Holland from the \emph{Bulletin of the London Mathematical Society} (Hayman and Lingham, \emph{Research Problems in Function Theory}, 2019). Via Herglotz's formula $F(z) = 1 + 2\sum_{n=1}^\infty \hat{\mu}(n) z^n$, probability measures $\mu$ on $\T$ in Zygmund's class $\Lambda_*$ correspond to Bloch functions $F \in \B$ on $\D$ with $\operatorname{Re} F > 0$ and $F(0) = 1$. Problem~8.13 (1977) asks whether a nonzero singular $\mu \in \Lambda_*$ can have $\hat{\mu}(n) \ge 0$; Problem~5.69 (1984) asks whether $F(z) = \sum_{n=0}^\infty a_n z^n \in \B$ with $\operatorname{Re} F > 0$ satisfies \textup{(a)}~$(a_n) \in \ell^2$ when $a_n \ge 0$, and \textup{(b)}~$(a_n) \in \ell^4$ (or $\ell^p$, $p > 4$) in general. Previously, no known singular $\Lambda_*$ measure had $\hat{\mu} \ge 0$, singular Riesz products fail to lie in $\Lambda_*$, and no proof of 5.69(b) was recorded in Hayman's list (though $q > 3$ already follows from classical $H^p$ theory). First, we disprove 5.69(a) and answer 8.13 affirmatively via an even, purely singular, atomless probability measure $\mu$ in the little Zygmund class $\lambda_* \subset \Lambda_*$ with $\hat{\mu} \ge 0$ and $\sum_{n=1}^\infty \hat{\mu}(n)^2 = \infty$. Second, a Green--Hardy--Stein identity applied directly to $\operatorname{Re} F$ settles 5.69(b) explicitly: $\sum_{n=1}^\infty |a_n|^4 \le 48\,\|F\|_{\B}^2\,(\operatorname{Re} F(0))^2$, $(a_n) \in \ell^q$ for all $q > 3$, and a log-weighted $\ell^3$ bound at $q = 3$; unweighted $(2, 3]$ stays open here. Third, for any probability measure $\mu$ on $\T$ with bounded dyadic block sums $s_k(\mu) := \sum_{2^k \le n < 2^{k+1}} |\hat{\mu}(n)| \le M$ (which characterizes $\mu \in \Lambda_*$ when $\hat{\mu} \ge 0$), finite Riesz-product tests yield a sharp weak-$\ell^2$ bound on arbitrary block subsets. Consequently $\hat{\mu} \in \ell^q$ for every $q > 2$ ($q = 2$ sharp), $\sum_{n=1}^N |\hat{\mu}(n)|^2 = O_M(\ln\ln(4N))$, and a bounded non-increasing non-negative sequence $b(k)$ forces $\hat{\mu} \in \ell^2$ whenever $\hat{\mu} \ge 0$ and $s_k(\mu) \le b(k)$ if and only if $\sum_{k=0}^\infty b(k)/(k+1) < \infty$. Theorems~1.1--1.3 settle both of Holland's problems.\footnotemark[2]
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Can a purely singular Borel probability measure on the unit circle---one concentrated on a set of length zero---belong to Zygmund's smoothness class $\Lambda_*$ while having all Fourier--Stieltjes coefficients non-negative? For more than four decades, this question and its companion problem on the square-summability of Taylor coefficients stood open in Walter Hayman's celebrated problem series (\emph{Hayman's List}, initiated in~\cite{Hayman1967} and updated across~\cite{ABB77,BBH84,BH1989,HL19}). Posed by Finbarr Holland in the \emph{Bulletin of the London Mathematical Society} problem collections---as \textbf{Problem~8.13} in Anderson, Barth, and Brannan~\cite{ABB77} (1977) and \textbf{Problem~5.69} in Barth, Brannan, and Hayman~\cite{BBH84} (1984)---both were republished unchanged in the Fiftieth Anniversary Edition by Hayman and Lingham~\cite{HL19} (2019), where each still carried the status \emph{``No progress on this problem has been reported to us.''}
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[font=\small]
+
+\begin{scope}[shift={(-0.15, 14.42)}]
+  \fill[holdsG] (0.00, -0.13) rectangle (0.28, 0.13);
+  \draw[black!70, thin] (0.00, -0.13) rectangle (0.28, 0.13);
+  \node[anchor=west, font=\scriptsize] at (0.33, 0.0) {Proved here};
+
+  \fill[accentBlue!55!white] (2.05, -0.13) rectangle (2.33, 0.13);
+  \draw[black!70, thin] (2.05, -0.13) rectangle (2.33, 0.13);
+  \node[anchor=west, font=\scriptsize] at (2.38, 0.0) {Comp.~\cite{GoelExpanded}};
+
+  \fill[failsR] (3.85, -0.13) rectangle (4.13, 0.13);
+  \draw[black!70, thin] (3.85, -0.13) rectangle (4.13, 0.13);
+  \node[anchor=west, font=\scriptsize] at (4.18, 0.0) {Disproved here};
+
+  \fill[failsBefore] (6.30, -0.13) rectangle (6.58, 0.13);
+  \draw[black!70, thin] (6.30, -0.13) rectangle (6.58, 0.13);
+  \node[anchor=west, font=\scriptsize] at (6.63, 0.0) {Failed before};
+
+  \fill[holdsG!22!unknownGr] (8.60, -0.13) rectangle (8.88, 0.13);
+  \draw[black!70, thin] (8.60, -0.13) rectangle (8.88, 0.13);
+  \node[anchor=west, font=\scriptsize] at (8.93, 0.0) {Classical $H^p$ (Rem.~\ref{rem:hy-barrier})};
+
+  \fill[unknownGr] (12.40, -0.13) rectangle (12.68, 0.13);
+  \draw[black!70, thin] (12.40, -0.13) rectangle (12.68, 0.13);
+  \node[anchor=west, font=\scriptsize] at (12.73, 0.0) {Open};
+\end{scope}
+
+\node[anchor=west, font=\footnotesize\bfseries] at (0.0, 13.84) {(a) Holland's Problem~5.69 (1984): Before $\to$ After for $\hat{\mu} \in \ell^q$ across Bloch--Herglotz functions};
+
+\begin{scope}[yshift=7.85cm]
+  \def\xone{2.35}
+  \def\xtwo{5.15}
+  \def\xtwofive{6.55}
+  \def\xthree{7.95}
+  \def\xfour{10.75}
+  \def\xmax{13.55}
+  \def\xtip{14.05}
+
+  \node[anchor=base, font=\footnotesize] at (\xtwo, 5.34) {$q = 2$};
+  \node[anchor=base, font=\footnotesize] at (\xtwofive, 5.34) {$q = 5/2$};
+  \node[anchor=base, font=\footnotesize] at (\xthree, 5.34) {$q = 3$};
+  \node[anchor=base, font=\footnotesize] at (\xfour, 5.34) {$q = 4$ {\scriptsize\textbf{(5.69(b) target)}}};
+
+  \draw[dashed, black!45, line width=0.65pt] (\xtwo, -0.10) -- (\xtwo, 5.18);
+  \draw[dotted, black!45, line width=0.65pt] (\xtwofive, -0.10) -- (\xtwofive, 5.18);
+  \draw[dotted, black!45, line width=0.65pt] (\xthree, -0.10) -- (\xthree, 5.18);
+  \draw[dashed, black!55, line width=0.75pt] (\xfour, 0.94) -- (\xfour, 5.18);
+  \draw[dashed, black!55, line width=0.75pt] (\xfour, -0.10) -- (\xfour, 0.26);
+
+  \node[anchor=east, align=right, font=\footnotesize] at (2.15, 4.50) {\textbf{Before}\\[-1pt]($a_n \ge 0$)};
+  \fill[failsBefore] (\xone, 4.18) rectangle (\xtwo, 4.82);
+  \fill[unknownGr] (\xtwo, 4.18) rectangle (\xthree, 4.82);
+  \fill[holdsG!22!unknownGr] (\xthree, 4.18) -- (\xmax, 4.18) -- (\xtip, 4.50) -- (\xmax, 4.82) -- (\xthree, 4.82) -- cycle;
+  \draw[black, thin] (\xone, 4.18) -- (\xmax, 4.18) -- (\xtip, 4.50) -- (\xmax, 4.82) -- (\xone, 4.82) -- cycle;
+  \draw[black!60, thin] (\xtwo, 4.18) -- (\xtwo, 4.82);
+  \draw[black!60, thin] (\xthree, 4.18) -- (\xthree, 4.82);
+  \filldraw[fill=unknownGr, draw=black, line width=0.8pt] (\xtwo, 4.50) circle (3.0pt);
+  \node[font=\scriptsize, text=black!85] at (3.70, 4.50) {fails ($q < 2$)};
+  \node[align=center, font=\tiny, text=black!85] at (6.55, 4.50) {\textbf{open} ($[2,3]$)\\[-0.5pt]5.69(a): $q=2$?};
+  \node[align=center, font=\tiny, text=black!85] at (10.85, 4.50) {Listed open in~\cite{BBH84,HL19};\\[-0.5pt]classical $H^p$ gives $q > 3$ (Rem.~\ref{rem:hy-barrier})};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (2.15, 3.25) {\textbf{This paper}\\[-1pt]($a_n \ge 0$)};
+  \fill[failsBefore] (\xone, 2.93) rectangle (\xtwo, 3.57);
+  \fill[holdsG] (\xtwo, 2.93) -- (\xmax, 2.93) -- (\xtip, 3.25) -- (\xmax, 3.57) -- (\xtwo, 3.57) -- cycle;
+  \draw[black, thin] (\xone, 2.93) -- (\xmax, 2.93) -- (\xtip, 3.25) -- (\xmax, 3.57) -- (\xone, 3.57) -- cycle;
+  \draw[failsR, line width=2.2pt] (\xtwo, 2.93) -- (\xtwo, 3.57);
+  \filldraw[fill=failsR, draw=black, line width=0.9pt] (\xtwo, 3.25) circle (3.4pt);
+  \node[font=\scriptsize, text=black!85] at (3.65, 3.25) {fails ($q < 2$)};
+  \node[font=\scriptsize, text=white] at (9.50, 3.25) {\hypersetup{linkcolor=white}\textbf{Holds for all $q > 2$} (Thm.~\ref{thm:main-dichotomy}); \textbf{disproved at $q=2$} (Thm.~\ref{thm:main-counterexample})};
+
+  \draw[densely dotted, black!45, thick] (0.0, 2.55) -- (\xtip, 2.55);
+
+  \node[anchor=east, align=right, font=\footnotesize] at (2.15, 1.85) {\textbf{Before}\\[-1pt](complex $a_n$)};
+  \fill[failsBefore] (\xone, 1.53) rectangle (\xtwo, 2.17);
+  \fill[unknownGr] (\xtwo, 1.53) rectangle (\xthree, 2.17);
+  \fill[holdsG!22!unknownGr] (\xthree, 1.53) -- (\xmax, 1.53) -- (\xtip, 1.85) -- (\xmax, 2.17) -- (\xthree, 2.17) -- cycle;
+  \draw[black, thin] (\xone, 1.53) -- (\xmax, 1.53) -- (\xtip, 1.85) -- (\xmax, 2.17) -- (\xone, 2.17) -- cycle;
+  \draw[black!60, thin] (\xtwo, 1.53) -- (\xtwo, 2.17);
+  \draw[black!60, thin] (\xthree, 1.53) -- (\xthree, 2.17);
+  \filldraw[fill=failsBefore!65!failsR, draw=black, line width=0.8pt] (\xtwo, 1.85) circle (3.1pt);
+  \node[font=\scriptsize, text=black!85] at (3.70, 1.85) {fails ($q \le 2$)};
+  \node[align=center, font=\tiny, text=black!85] at (6.55, 1.85) {\textbf{open} ($(2,3]$)};
+  \node[align=center, font=\tiny, text=black!85] at (10.85, 1.85) {Listed open in~\cite{BBH84,HL19} (5.69(b): $q = 4$?);\\[-0.5pt]classical $H^p$ gives $q > 3$ (Rem.~\ref{rem:hy-barrier})};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (2.15, 0.60) {\textbf{This paper}\\[-1pt](complex $a_n$)};
+  \fill[failsBefore] (\xone, 0.26) rectangle (\xtwo, 0.94);
+  \fill[unknownGr] (\xtwo, 0.26) rectangle (\xtwofive, 0.94);
+  \fill[accentBlue!55!white] (\xtwofive, 0.26) rectangle (\xthree, 0.94);
+  \fill[holdsG] (\xthree, 0.26) -- (\xmax, 0.26) -- (\xtip, 0.60) -- (\xmax, 0.94) -- (\xthree, 0.94) -- cycle;
+  \draw[black, thin] (\xone, 0.26) -- (\xmax, 0.26) -- (\xtip, 0.60) -- (\xmax, 0.94) -- (\xone, 0.94) -- cycle;
+  \draw[black, thin] (\xtwo, 0.26) -- (\xtwo, 0.94);
+  \draw[black, thin] (\xtwofive, 0.26) -- (\xtwofive, 0.94);
+  \draw[black, thin] (\xthree, 0.26) -- (\xthree, 0.94);
+  \filldraw[fill=failsBefore!65!failsR, draw=black, line width=0.8pt] (\xtwo, 0.60) circle (3.1pt);
+  \filldraw[fill=unknownGr, draw=black, line width=0.8pt] (\xthree, 0.60) circle (2.8pt);
+  \node[font=\scriptsize, text=black!85] at (3.70, 0.60) {fails ($q \le 2$)};
+  \node[font=\scriptsize, text=black!85] at (5.85, 0.60) {\textbf{open*}};
+  \node[align=center, font=\tiny, text=black] at (7.25, 0.60) {\textbf{$q > 5/2$}\\[0.5pt]Comp.~\cite{GoelExpanded}};
+  \node[align=center, font=\tiny, text=white] at (10.86, 0.60) {\hypersetup{linkcolor=white}\textbf{Direct $q > 3$ \& log-wt.\ $q = 3$} (Thm.~\ref{thm:bloch-l4})\\[1.0pt]$\sum|a_n|^4 \le 48\,\|F\|_{\B}^2\,(\operatorname{Re} F(0))^2$};
+
+  \draw[->, >=stealth, thick] (\xone, -0.15) -- (\xtip, -0.15);
+  \foreach \x/\lbl in {2.35/$1$, 5.15/$2$, 6.55/{$5/2$}, 7.95/$3$, 10.75/$4$, 13.55/$5$} {
+    \draw (\x, -0.07) -- (\x, -0.23);
+    \node[anchor=base, font=\footnotesize] at (\x, -0.54) {\lbl};
+  }
+  \node[font=\footnotesize] at (8.15, -0.92) {Summability exponent $q$ (pointed bars continue to $q \to \infty$)};
+  \node[font=\scriptsize, text=black!80] at (8.15, -1.26) {*This paper settles $q = 4$ directly and proves log-weighted $q = 3$ (unweighted $(2, 3]$ open here); companion~\cite{GoelExpanded} reaches $q > 5/2$.};
+\end{scope}
+
+\node[anchor=west, font=\footnotesize\bfseries] at (0.0, 5.96) {(b) Holland's Problem~8.13 (1977): Before $\to$ After for singular measures in Zygmund's class $\Lambda_*$};
+
+\begin{scope}[yshift=0.00cm]
+  \def\colL{2.35}
+  \def\colM{8.20}
+  \def\colR{14.05}
+  \def\rowB{0.00}
+  \def\rowM{2.36}
+  \def\rowT{4.86}
+
+  \node[anchor=south, align=center, font=\footnotesize\bfseries] at (5.275, 4.96) {General / oscillating coefficients\\($\hat{\mu}$ not all $\ge 0$)};
+  \node[anchor=south, align=center, font=\footnotesize\bfseries] at (11.125, 4.96) {Non-negative Fourier coefficients\\($\hat{\mu}(n) \ge 0$ for all $n$)};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (2.15, 3.61) {Positive singular\\measure\\(Problem~8.13)};
+  \node[anchor=east, align=right, font=\footnotesize] at (2.15, 1.18) {\emph{Companion~\cite{GoelExpanded}:}\\Compact null\\support $K$};
+
+  \fill[black!4] (\colL, \rowM) rectangle (\colM, \rowT);
+  \draw[black, thin] (\colL, \rowM) rectangle (\colM, \rowT);
+  \node[align=center, font=\footnotesize, text width=5.35cm] at (5.275, 3.61) {%
+    \textbf{Before (1966--1969): Prior constructions}\\[2pt]
+    Duren--Shapiro--Shields~\cite{DSS1966}, Piranian~\cite{Piranian1966}, Shapiro~\cite{Shapiro1968}, Kahane~\cite{Kahane1969}.\\[2pt]
+    {\scriptsize None has $\hat{\mu} \ge 0$ (even ones oscillate).}%
+  };
+
+  \fill[unknownGr!75!white] (\colM, 3.92) rectangle (\colR, \rowT);
+  \fill[holdsG] (\colM, 3.46) rectangle (\colR, 3.92);
+  \fill[holdsG!14!white] (\colM, \rowM) rectangle (\colR, 3.46);
+  \draw[black!45, thin] (\colM, 3.92) -- (\colR, 3.92);
+  \draw[holdsG!80!black, very thick] (\colM, \rowM) rectangle (\colR, \rowT);
+  \node[align=center, font=\scriptsize] at (11.125, 4.39) {%
+    \textbf{Before (1977--2026):} Open (Problem~8.13)\\[1pt]
+    Singular Riesz products fail $\Lambda_*$~\cite{Duren1965,HollandTwomey1976}.%
+  };
+  \node[font=\scriptsize\bfseries, text=white] at (11.125, 3.69) {After (This paper): Problem~8.13 YES};
+  \node[align=center, font=\scriptsize, text width=5.45cm] at (11.125, 2.91) {%
+    \textbf{Theorem~\ref{thm:main-counterexample} \& Cor.~\ref{cor:strict-pos}:} Purely singular $\mu \in \lambda_* \subset \Lambda_*$, topological support $[-\delta, \delta]$, $\hat{\mu} > 0$ strictly.%
+  };
+
+  \fill[black!4] (\colL, 1.04) rectangle (\colM, \rowM);
+  \fill[accentBlue!18!white] (\colL, \rowB) rectangle (\colM, 1.04);
+  \draw[black!60, dashed] (\colL, \rowB) rectangle (\colM, \rowM);
+  \draw[black!40, thin] (\colL, 1.04) -- (\colM, 1.04);
+  \node[align=center, font=\footnotesize, text width=5.35cm] at (5.275, 1.70) {%
+    \textbf{Before: Kahane (1969~\cite{Kahane1969})}\\[1pt]
+    Positive measure on compact null set $E_\infty^{\mathrm{Kah}}$.%
+  };
+  \node[align=center, font=\scriptsize, text width=5.35cm] at (5.275, 0.52) {%
+    \textbf{Companion~\cite[Thm.~6.2]{GoelExpanded}:} $\hat{\mu} \ge 0$ is \emph{impossible} on $E_\infty^{\mathrm{Kah}}$ for any nonzero real distribution.%
+  };
+
+  \fill[accentBlue!18!white] (\colM, 0.72) rectangle (\colR, \rowM);
+  \fill[unknownGr] (\colM, \rowB) rectangle (\colR, 0.72);
+  \draw[black!60, dashed] (\colM, \rowB) rectangle (\colR, \rowM);
+  \draw[black!40, thin] (\colM, 0.72) -- (\colR, 0.72);
+  \node[align=center, font=\scriptsize, text width=5.45cm] at (11.125, 1.54) {%
+    \textbf{Companion~\cite[Thm.~6.1]{GoelExpanded}: Signed measure exists}\\[2pt]
+    Signed $\mu \in \Lambda_*$ on compact null $K_\infty$, $\hat{\mu}(0) = 1$, total variation $\|\mu\|_{\mathrm{TV}} \le 1 + \varepsilon$, $\hat{\mu} \ge 0$.%
+  };
+  \node[align=center, font=\scriptsize] at (11.125, 0.36) {%
+    \textbf{Follow-up open (beyond 8.13):}\\[-1pt]Positive compact-null support for $\hat{\mu} \ge 0$.%
+  };
+\end{scope}
+
+\end{tikzpicture}
+\caption{Before-and-after overview of Holland's Problems~5.69 (1984) and~8.13 (1977)~\cite{ABB77,BBH84,HL19}. \textbf{(a)}~Summability exponents $q$ for which $\hat{\mu} \in \ell^q(\Z)$ holds for every Bloch--Herglotz function $F(z) = 1 + 2\sum_{n=1}^\infty \hat{\mu}(n) z^n \in \B$ ($\operatorname{Re} F > 0$, $a_n = 2\hat{\mu}(n)$ for $n \ge 1$). For $a_n \ge 0$ (top two bars), every $q < 2$ already failed for elementary $L^2(\T)$ densities ($P = |\sum_{j=1}^\infty c_j e^{i 16^j\theta}|^2$ with $P\,dm \in \lambda_*$, taking $c_j \in \ell^2 \setminus \bigcup_{q < 2} \ell^q$), while $q > 3$ followed from classical $H^p$ theory (Remark~\ref{rem:hy-barrier}); Theorem~\ref{thm:main-counterexample} disproves $q = 2$, and Theorem~\ref{thm:main-dichotomy} proves $\hat{\mu} \in \ell^q$ for every $q > 2$, closing the genuinely open interval $[2, 3]$ with explicit bounds across all $q > 2$. For general complex $a_n$ (bottom two bars), failure at $q \le 2$ followed from~\cite{DSS1966,Piranian1966,Shapiro1968,Kahane1969}, and Problem~5.69(b) ($q = 4$, or any $p > 4$) was listed open in~\cite{BBH84,HL19} (though $q > 3$ already follows from Smirnov + Hardy--Stein + Bloch interpolation; Remark~\ref{rem:hy-barrier}); Theorem~\ref{thm:bloch-l4} gives a direct conjugate-free proof of $\sum |a_n|^4 \le 48\|F\|_{\B}^2(\operatorname{Re} F(0))^2$, explicit $q > 3$ bounds, and a log-weighted $q = 3$ bound (leaving unweighted $(2, 3]$ open in this paper, marked by the open dot at $q = 3$), while the external companion~\cite[Theorem~8.1]{GoelExpanded} reaches $q > 5/2$. \textbf{(b)}~Before-and-after landscape for singular measures in Zygmund's class $\Lambda_*$: singular classical Riesz products fail $\Lambda_*$~\cite{Duren1965,HollandTwomey1976}, while none of the classical singular $\Lambda_*$ measures~\cite{DSS1966,Piranian1966,Shapiro1968,Kahane1969} (including Kahane's measure on his compact null Cantor set $E_\infty^{\mathrm{Kah}}$) has $\hat{\mu} \ge 0$. Theorem~\ref{thm:main-counterexample} and Corollary~\ref{cor:strict-pos} settle Problem~8.13 affirmatively via a positive measure whose full mass lives on a dense Borel set of Lebesgue measure zero inside $[-\delta, \delta]$ (so its closed topological support is $[-\delta, \delta]$; dashed bottom row summarizes compact-null extensions in companion~\cite{GoelExpanded} and the open follow-up of a \emph{closed} null support); here $\|\mu\|_{\mathrm{TV}}$ denotes total variation.}
+\label{fig:survey}
+\end{figure}
+\afterpage{\clearpage}
+
+Holland's problems sit at a classic meeting point of geometric function theory and harmonic analysis. Identify the unit circle $\T = \R / 2\pi\Z$ with normalized Lebesgue measure $dm(\theta) = d\theta/(2\pi)$, and let $M^+(\T)$ denote the cone of finite positive Borel measures on $\T$. A finite real Borel measure $\mu$ on $\T$ belongs to \emph{Zygmund's class $\Lambda_*$} if its cumulative distribution function $G_\mu(\theta) = \mu([0,\theta])$ ($\theta \in [0, 2\pi)$, extended to $\R$ via $G_\mu(\theta + 2\pi) = G_\mu(\theta) + \mu(\T)$) is continuous on $\R$ and satisfies $|G_\mu(\theta + h) + G_\mu(\theta - h) - 2G_\mu(\theta)| = O(h)$ uniformly in $\theta \in \R$ as $h \to 0^+$, and to the \emph{little Zygmund class $\lambda_*$} if this symmetric difference is $o(h)$ uniformly in $\theta$. On the unit disk $\D = \{z \in \C : |z| < 1\}$, a holomorphic function $F$ lies in the \emph{Bloch space $\B$} if $\|F\|_{\B} := \sup_{z \in \D}(1 - |z|^2)|F'(z)| < \infty$, and in the \emph{little Bloch space $\B_0$} if $(1 - |z|^2)|F'(z)| \to 0$ as $|z| \to 1^-$. By Herglotz's theorem~\cite{Herglotz1911}, holomorphic functions $F$ on $\D$ with $\operatorname{Re} F > 0$ and $F(0) = 1$ correspond bijectively to Borel probability measures $\mu \in M^+(\T)$ via $F(z) = \int_{\T} \frac{e^{i\theta} + z}{e^{i\theta} - z}\,d\mu(\theta) = 1 + 2\sum_{n=1}^\infty \hat{\mu}(n) z^n$ (where $\hat{\mu}(n) := \int_{\T} e^{-in\theta}\,d\mu(\theta)$), and $F \in \B$ if and only if $\mu \in \Lambda_*$ (likewise $F \in \B_0 \iff \mu \in \lambda_*$; see Zygmund~\cite{Zygmund1945} and Duren--Shapiro--Shields~\cite{DSS1966}, and Lemma~\ref{lem:dyadic} in Section~\ref{sec:prelim} for the self-contained proof when $\hat{\mu} \ge 0$). We refer to a Bloch function $F \in \B$ with $\operatorname{Re} F > 0$ as a \emph{Bloch--Herglotz function}.
+
+For any conformal map $\psi$ of $\D$ onto a rectifiable Jordan domain, $\log \psi' \in \B$~\cite{Pommerenke1970,ACP1974}, and the failure of the Smirnov property (that $\log|\psi'|$ is the Poisson integral of its boundary values) is governed by a singular boundary measure in $\Lambda_*$~\cite{Zygmund1945,Duren1970}. In classic constructions, Duren, Shapiro, and Shields~\cite{DSS1966}, Piranian~\cite{Piranian1966}, Shapiro~\cite{Shapiro1968}, and Kahane~\cite{Kahane1969} showed that positive singular probability measures can belong to $\Lambda_*$, proving that Bloch--Herglotz functions need not belong to the Hardy space $H^2(\D)$ (i.e., need not have $\sum_{n=1}^\infty |a_n|^2 < \infty$). None of those classical singular $\Lambda_*$ measures, however, has non-negative Fourier--Stieltjes coefficients (the coefficients of the even examples change sign infinitely often). Conversely, infinite Riesz products $\prod_k (1 + a_k\cos(n_k\theta))$~\cite{Zygmund1959}---the classical mechanism for singular probability measures with non-negative Fourier--Stieltjes coefficients---can never remain inside $\Lambda_*$ while singular, as proved by Duren~\cite{Duren1965} and Holland and Twomey~\cite{HollandTwomey1976} (building on Holland~\cite{Holland1973}). Distilling this clash, Holland~\cite{ABB77,BBH84,HL19} posed Problems~8.13 and~5.69, surveyed visually in Figure~\ref{fig:survey} and stated precisely below.
+
+\begin{itemize}
+\item \textbf{Problem~5.69 (\cite{BBH84}; \cite[Problem~5.69]{HL19}).} \textbf{(a)}~Let $F(z) = 1 + \sum_{n=1}^\infty a_n z^n$ ($|z| < 1$) be a Bloch function with $\operatorname{Re} F > 0$ in $\D$ and $a_n \ge 0$ for all $n \ge 1$---equivalently, let $\mu \in M^+(\T)$ be a probability measure in $\Lambda_*$ with $\hat{\mu}(n) \ge 0$ for all $n \in \Z$. Must $\sum_{n=1}^\infty a_n^2 < \infty$ (equivalently, $\hat{\mu} \in \ell^2(\Z)$)?
+\textbf{(b)}~As Holland observed in the same entry, an affirmative answer would imply that every Bloch function $F(z) = 1 + \sum_{n=1}^\infty a_n z^n$ with $\operatorname{Re} F > 0$ (with complex, not necessarily non-negative, coefficients $a_n$) obeys $\sum_{n=1}^\infty |a_n|^4 < \infty$: letting $\nu$ be its Herglotz probability measure and $\tilde{\nu}(E) := \nu(-E)$, the convolution square $\mu := \nu * \tilde{\nu} \in \Lambda_*$ satisfies $\hat{\mu}(n) = |\hat{\nu}(n)|^2 = \frac{1}{4}|a_n|^2 \ge 0$. Holland asked whether $\sum_{n=1}^\infty |a_n|^4 < \infty$ holds, or at least whether $\sum_{n=1}^\infty |a_n|^p < \infty$ for some $p > 4$.
+\item \textbf{Problem~8.13 (\cite{ABB77}; \cite[Problem~8.13]{HL19}).} Does there exist a singular measure in Zygmund's class $\Lambda_*$ (printed $A^*$ in~\cite{HL19}) all of whose Fourier--Stieltjes coefficients are non-negative?
+\end{itemize}
+
+In this paper we resolve both of Holland's problems completely, revealing a sharp split across his program. First, Problem~5.69(a) has a \textbf{negative} answer and Problem~8.13 has an \textbf{affirmative} answer: positive purely singular probability measures with $\hat{\mu} \ge 0$ exist even inside the strictly smoother little Zygmund class $\lambda_*$. Second, Problem~5.69(b) has an \textbf{affirmative} answer without assuming $a_n \ge 0$, proved directly with explicit bounds and a log-weighted $q = 3$ endpoint. Third, for non-negative coefficients, $q = 2$ is the exact sharp threshold, with $\hat{\mu} \in \ell^q$ holding for every $q > 2$. Figure~\ref{fig:survey} surveys both problems before and after this paper, and Table~\ref{tab:comparison} summarizes the main advances.
+
+\begin{table}[H]
+\centering
+\caption{Summary of Holland's Problems~5.69 (1984) and~8.13 (1977)~\cite{ABB77,BBH84,HL19}: state of the art before and after this paper. Here $\|F\|_{\B}$ is the Bloch seminorm, $s_k(\mu) := \sum_{2^k \le n < 2^{k+1}} |\hat{\mu}(n)|$ are the dyadic $\ell^1$ block sums, and $M := \sup_{k \ge 0} s_k(\mu)$.}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{6.5cm}@{}}
+\toprule
+\textbf{Question} & \textbf{Best known before this paper} & \textbf{This paper} \\
+\midrule
+Problem~5.69(a) (1984): $\mu \in M^+(\T) \cap \Lambda_*$, $\hat{\mu} \ge 0 \implies \hat{\mu} \in \ell^2$?
+  & Open since Holland~\cite{BBH84,HL19}; singular Riesz products ruled out~\cite{Duren1965,HollandTwomey1976}.
+  & \textbf{FALSE} (Theorem~\ref{thm:main-counterexample}, Prop.~\ref{prop:ac-square}): fails in $\lambda_* / \B_0$ for both a purely singular $\mu \perp m$ and an $L^1 \setminus L^2$ density $|G|^2 / \|G\|_2^2$. \\[4pt]
+Problem~8.13 (1977): Singular $\mu \in \Lambda_*$ with $\hat{\mu} \ge 0$?
+  & Open since Holland~\cite{ABB77,HL19}; singular Riesz products fail $\Lambda_*$~\cite{Duren1965,HollandTwomey1976}; prior singular $\Lambda_*$ measures~\cite{DSS1966,Piranian1966,Shapiro1968,Kahane1969} do not have $\hat{\mu} \ge 0$.
+  & \textbf{TRUE} (Theorem~\ref{thm:main-counterexample}, Cor.~\ref{cor:strict-pos}): positive purely singular atomless $\mu \in \lambda_*$, with topological support $[-\delta, \delta]$ and $\hat{\mu} > 0$ strictly (companion~\cite[Thm.~6.1]{GoelExpanded} gives signed compact-null $K_\infty$). \\[4pt]
+Problem~5.69(b) (1984): General Bloch $F$, $\operatorname{Re} F > 0$: $\sum |a_n|^4 < \infty$?
+  & Listed open in~\cite{BBH84,HL19} (fails at $q = 2$~\cite{DSS1966,Piranian1966,Shapiro1968,Kahane1969}); $q > 3$ already follows from Smirnov~\cite{Duren1970} + Hardy--Stein + Bloch interpolation (Remark~\ref{rem:hy-barrier}).
+  & \textbf{TRUE} (Theorem~\ref{thm:bloch-l4}): direct conjugate-free proof with $\sum |a_n|^4 \le 48 \|F\|_{\B}^2(\operatorname{Re} F(0))^2$, explicit $q > 3$ bounds, and critical $q = 3$ log-weighted bound (companion~\cite[Thm.~8.1]{GoelExpanded} reaches $q > 5/2$). \\[4pt]
+Sharp threshold \& dyadic envelope (Thm.~\ref{thm:main-dichotomy}(i)--(iii): $\hat{\mu} \in \C$; (iv): $\hat{\mu} \ge 0$)
+  & Since $\sup s_k < \infty \implies \mu \in \Lambda_*$, classical $q > 3$ and H\"older interpolation give $O_\varepsilon((\ln N)^{1/2+\varepsilon})$ partial $\ell^2$ (vs.\ $O(\ln N)$ for general Bloch~\cite{Pommerenke1970,ACP1974}); only trivial $\sum b(k)^2 < \infty$ sufficiency was known.
+  & \textbf{Exact $q = 2$ threshold \& if-and-only-if criterion} (Theorem~\ref{thm:main-dichotomy}): weak-$\ell^2$ and $\hat{\mu} \in \ell^q$ ($\forall q > 2$), $\sum_{n=1}^N |\hat{\mu}(n)|^2 = O_M(\ln\ln(4N))$, and $\ell^2$ holds for monotone $s_k \le b(k) \iff \sum \frac{b(k)}{k+1} < \infty$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main results}\label{subsec:main-results}
+
+For a finite real Borel measure $\mu$ on $\T$, let $B_k := [2^k, 2^{k+1}) \cap \Z$ ($k \ge 0$) and write $s_k(\mu) := \sum_{n \in B_k} |\hat{\mu}(n)|$ for its $k$-th dyadic $\ell^1$ block sum. Our first theorem refutes the first half of Problem~5.69 and resolves Problem~8.13 affirmatively, even in the little classes $\lambda_*$ and $\B_0$.
+
+\begin{theorem}[Disproof of Problem~5.69(a) and positive resolution of Problem~8.13]\label{thm:main-counterexample}
+There exists an even, positive, purely singular, atomless Borel probability measure $\mu$ on $\T$ ($\mu \perp m$) such that:
+\begin{enumerate}
+\item[(i)] $\hat{\mu}(n) \ge 0$ for every $n \in \Z$, with $\hat{\mu}(0) = 1$;
+\item[(ii)] $s_k(\mu) \le 1$ for every $k \ge 0$ and $\lim_{k \to \infty} s_k(\mu) = 0$; consequently $\mu \in \lambda_* \subset \Lambda_*$, and its Herglotz function $F(z) = 1 + 2\sum_{n=1}^\infty \hat{\mu}(n) z^n$ satisfies $\operatorname{Re} F > 0$ on $\D$ and lies in the little Bloch space $\B_0 \subset \B$;
+\item[(iii)] $\sum_{n=1}^\infty \hat{\mu}(n)^2 = +\infty$ (so $F \notin H^2(\D)$), whereas $\sum_{n=1}^\infty \hat{\mu}(n)^q < \infty$ for every $q > 2$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main-counterexample} is proved in Section~\ref{sec:counterexample} via an inductive dilated product of non-flat lacunary analytic squares $Q_R(\theta) = \bigl|\sum_{j=1}^R (j H_R)^{-1/2} e^{i 16^j\theta}\bigr|^2$ (where $H_R := \sum_{j=1}^R j^{-1}$), bypassing Duren's Riesz-product barrier directly. In the same section we localize $\mu$ to any interval $[-\delta, \delta]$ while enforcing \emph{strict} positivity $\widehat{\mu_\delta}(n) > 0$ for every $n \in \Z$ (Corollary~\ref{cor:strict-pos}), and construct an absolutely continuous probability density $P = |G|^2/\|G\|_2^2 \in L^1(\T) \setminus L^2(\T)$ with $P\,dm \in \lambda_*$ and $\hat{G} \ge 0$ (Proposition~\ref{prop:ac-square}).
+
+Although Problem~5.69(a) fails, Holland's second question in Problem~5.69---whether every Bloch function with positive real part has $\ell^4$-summable Taylor coefficients---holds without assuming $a_n \ge 0$, and in fact extends to every $q > 3$ via an elementary real-part Green--Hardy--Stein identity (Section~\ref{sec:bloch-l4}).
+
+\begin{theorem}[Positive resolution of Holland's Bloch--Herglotz $\ell^4$ question]\label{thm:bloch-l4}
+Let $F(z) = \sum_{n=0}^\infty a_n z^n$ be holomorphic on $\D$ with $\operatorname{Re} F > 0$ and finite Bloch seminorm $M_{\B} := \|F\|_{\B} < \infty$ (with arbitrary complex coefficients $a_n$). Then:
+\begin{enumerate}
+\item[(i)] $\displaystyle \sum_{n=1}^{\infty} |a_n|^4 \le 48\, M_{\B}^2\,\bigl(\operatorname{Re} F(0)\bigr)^2$;
+\item[(ii)] for every $q > 3$,
+\[
+\sum_{n=1}^{\infty} |a_n|^q \le \frac{2(q - 1)^2}{q - 3}\,(2\sqrt{e})^q\, M_{\B}^{q - 2}\,\bigl(\operatorname{Re} F(0)\bigr)^2;
+\]
+\item[(iii)] at the critical exponent $q = 3$, for every $\varepsilon > 0$,
+\[
+\sum_{n=1}^{\infty} \frac{|a_n|^3}{\Bigl(1 + \ln\!\bigl(1 + \frac{M_{\B}}{2\operatorname{Re} F(0)}\ln(16 n)\bigr)\Bigr)^{1 + \varepsilon}} \le \frac{64\, e^{3/2}\,(1 + \varepsilon)}{\varepsilon}\, M_{\B}\,\bigl(\operatorname{Re} F(0)\bigr)^2.
+\]
+\end{enumerate}
+\end{theorem}
+
+Returning to positive probability measures with bounded dyadic $\ell^1$ sums (in particular, all probability measures $\mu \in \Lambda_*$ with $\hat{\mu} \ge 0$), our third theorem shows that $q = 2$ is the exact sharp threshold of Problem~5.69, caps partial $\ell^2$ growth universally at $O_M(\ln\ln(4N))$, and characterizes completely which monotone dyadic block envelopes force $\hat{\mu} \in \ell^2$ (Section~\ref{sec:weak-l2}). Write $\ln_+(x) := \max(0, \ln x)$ for $x > 0$ and $\ln_+(0) := 0$.
+
+\begin{theorem}[Sharp weak-$\ell^2$ bound, $q > 2$ summability, and exact monotone envelope criterion]\label{thm:main-dichotomy}
+Let $\mu \in M^+(\T)$ be any Borel probability measure (not necessarily even, with arbitrary complex $\hat{\mu}$), write $s_k := s_k(\mu)$ ($s_{-1} := 0$) and $\tilde{s}_k := \max(s_{k-1}, s_k, s_{k+1})$, and suppose $M := \sup_{k \ge 0} s_k < \infty$.
+\begin{enumerate}
+\item[(i)] \emph{Local-collar weak-$\ell^2$:} For every index set $I \subset \Z_{\ge 0}$ with $\sup_{k \in I} \tilde{s}_k \le w$ ($w > 0$) and every $\delta > 0$,
+\[
+\#\Bigl\{n \in \bigcup_{k \in I} B_k : |\hat{\mu}(n)| \ge \delta\Bigr\} \le \frac{56\, w}{\delta^2},
+\]
+with strict inequality when $I$ is finite.
+\item[(ii)] \emph{Global $\ell^q$ ($q > 2$) and log-weighted $\ell^2$:} For every $q > 2$ and every $\varepsilon > 0$,
+\[
+\sum_{n=1}^{\infty} |\hat{\mu}(n)|^q \le \frac{56\, q}{q - 2}\, M\,\bigl(\min(1, M)\bigr)^{q - 2}, \qquad
+\sum_{\substack{n \ge 1 \\ \hat{\mu}(n) \neq 0}} \frac{|\hat{\mu}(n)|^2}{\bigl(1 + \ln(1/|\hat{\mu}(n)|)\bigr)^{1 + \varepsilon}} \le \frac{56(3 + \varepsilon)}{\varepsilon}\, M.
+\]
+\item[(iii)] \emph{Double-logarithmic partial $\ell^2$ growth:} For every integer $N \ge 1$,
+\[
+\sum_{n=1}^{N} |\hat{\mu}(n)|^2 \le 57\, M + 112\, M\,\ln_+\!\bigl(M\log_2(2 N)\bigr),
+\]
+and the left-hand side is $o(\ln\ln(4N))$ whenever $s_k \to 0$.
+\item[(iv)] \emph{Exact if-and-only-if monotone block criterion:} Let $(b(k))_{k \ge 0}$ be any bounded non-increasing sequence of non-negative real numbers. Every Borel probability measure $\nu \in M^+(\T)$ with $\hat{\nu} \ge 0$ and $s_k(\nu) \le b(k)$ for all $k \ge 0$ satisfies $\hat{\nu} \in \ell^2(\Z)$ if and only if
+\[
+\sum_{k=0}^{\infty} \frac{b(k)}{k + 1} < \infty.
+\]
+\end{enumerate}
+\end{theorem}
+
+The companion expanded version~\cite{GoelExpanded} develops further extensions of Theorems~\ref{thm:main-counterexample}--\ref{thm:main-dichotomy} in Sections~6--10: a signed solution to Problem~8.13 on a compact Lebesgue-null set $K_\infty$ and an obstruction ruling out $\hat{\mu} \ge 0$ on Kahane's set $E_\infty^{\mathrm{Kah}}$~\cite[Theorems~6.1--6.2]{GoelExpanded}; an extension of Theorem~\ref{thm:bloch-l4} past the $q = 3$ Hausdorff--Young barrier~\cite[Theorem~7.2]{GoelExpanded} to all $q > 5/2$ on $\T$~\cite[Theorem~8.1]{GoelExpanded} and on $\T^D$~\cite[Theorem~9.1(b)]{GoelExpanded}; and sharp critical exponents for stopped-martingale measures, multidimensional Besov--$L^p$ classes, and sharpened local-collar constants~\cite[Theorem~8.2, Sections~9--10]{GoelExpanded}. The proofs in the present paper are entirely self-contained and independent of~\cite{GoelExpanded}.
+
+\section{Preliminaries: Herglotz representation and the dyadic criterion}\label{sec:prelim}
+
+Identify the unit circle $\T = \R / 2\pi\Z$ with $[-\pi, \pi)$ equipped with normalized Lebesgue measure $dm(\theta) = d\theta/(2\pi)$, and let $M(\T)$ denote the space of finite real Borel measures on $\T$, with $M^+(\T)$ the cone of positive Borel measures. For $\mu \in M(\T)$, its Fourier--Stieltjes coefficients are
+\[
+\hat{\mu}(n) := \int_{\T} e^{-in\theta}\,d\mu(\theta) \qquad (n \in \Z).
+\]
+When $\mu$ is real and $\hat{\mu}(n) \ge 0$ for all $n \in \Z$, reality forces $\hat{\mu}(-n) = \overline{\hat{\mu}(n)} = \hat{\mu}(n) \ge 0$, so $\mu$ is even. For each integer $k \ge 0$, let $B_k := \{n \in \Z : 2^k \le n < 2^{k+1}\}$ denote the $k$-th positive dyadic block, and set
+\[
+s_k(\mu) := \sum_{n \in B_k} |\hat{\mu}(n)|, \qquad M(\mu) := \sup_{k \ge 0} s_k(\mu).
+\]
+
+A measure $\mu \in M(\T)$ is \emph{atomless} if $\mu(\{\theta\}) = 0$ for every $\theta \in \T$. In that case its normalized periodic primitive
+\[
+W_\mu(\theta) := \mu([0, \theta]) - \hat{\mu}(0)\frac{\theta}{2\pi} \qquad (\theta \in [0, 2\pi], \text{ extended } 2\pi\text{-periodically})
+\]
+is continuous and of bounded variation on $\T$, with $W_\mu(0) = W_\mu(2\pi) = 0$. Writing $\Delta_h^2 W(\theta) := W(\theta + h) + W(\theta - h) - 2W(\theta)$ for the second symmetric difference (noting that $\Delta_h^2 W_\mu = \Delta_h^2 G_\mu$, since $\Delta_h^2$ annihilates linear functions), we say that $\mu$ belongs to \emph{Zygmund's class $\Lambda_*$} (denoted $A^*$ in Problem~8.13 of~\cite{HL19}) if $\mu$ is atomless and
+\[
+\|W_\mu\|_{\Lambda_*} := \sup_{\theta \in \R,\; h > 0} \frac{|\Delta_h^2 W_\mu(\theta)|}{h} < \infty.
+\]
+We say that $\mu$ belongs to the \emph{little Zygmund class $\lambda_*$} if $\mu$ is atomless and $\sup_{\theta \in \R} |\Delta_h^2 W_\mu(\theta)| = o(h)$ as $h \to 0^+$.
+
+On the open unit disk $\D = \{z \in \C : |z| < 1\}$, a holomorphic function $F : \D \to \C$ lies in the \emph{Bloch space $\B$} if its Bloch seminorm
+\[
+\|F\|_{\B} := \sup_{z \in \D} (1 - |z|^2)|F'(z)|
+\]
+is finite, and in the \emph{little Bloch space $\B_0$} if $(1 - |z|^2)|F'(z)| \to 0$ as $|z| \to 1^-$. By Herglotz's theorem~\cite{Herglotz1911}, holomorphic functions $F(z) = 1 + \sum_{n=1}^\infty a_n z^n$ on $\D$ with $\operatorname{Re} F > 0$ correspond bijectively to Borel probability measures $\mu$ on $\T$ via
+\begin{equation}\label{eq:herglotz}
+F(z) = \int_{\T} \frac{e^{i\theta} + z}{e^{i\theta} - z}\,d\mu(\theta), \qquad a_n = 2\hat{\mu}(n) \quad (n \ge 1).
+\end{equation}
+For measures with non-negative Fourier--Stieltjes coefficients, membership in $\Lambda_*$ and $\B$ (as well as $\lambda_*$ and $\B_0$) is governed directly by the dyadic block sums $s_k(\mu)$. This equivalence goes back to Zygmund~\cite{Zygmund1945} and Holland--Twomey~\cite{HollandTwomey1976}; for completeness we record a short self-contained proof.
+
+\begin{lemma}[Dyadic characterization for non-negative Fourier coefficients]\label{lem:dyadic}
+Let $\mu \in M(\T)$ be a finite real Borel measure with $c_n := \hat{\mu}(n) \ge 0$ for all $n \in \Z$.
+\begin{enumerate}
+\item[(a)] One has $\mu \in \Lambda_*$ if and only if $M(\mu) < \infty$, with
+\[
+\frac{\pi}{12}\,\|W_\mu\|_{\Lambda_*} \le M(\mu) \le 20\pi^2 e\,\|W_\mu\|_{\Lambda_*}.
+\]
+Moreover, $\mu \in \lambda_*$ if and only if $\lim_{k \to \infty} s_k(\mu) = 0$.
+\item[(b)] If $\mu$ is a probability measure and $F$ is its Herglotz function~\eqref{eq:herglotz}, then $F \in \B$ if and only if $M(\mu) < \infty$ (hence if and only if $\mu \in \Lambda_*$), with
+\[
+\frac{1}{40}\,\|F\|_{\B} \le M(\mu) \le e\,\|F\|_{\B}.
+\]
+Moreover, $F \in \B_0$ if and only if $\lim_{k \to \infty} s_k(\mu) = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first note that if $M(\mu) < \infty$, then $\sum_{n=1}^{2^K - 1} c_n^2 \le \sum_{k=0}^{K-1} s_k(\mu)^2 \le K M(\mu)^2$, so $(2N+1)^{-1}\sum_{|n|\le N} c_n^2 = O(N^{-1}\ln N) \to 0$; by Wiener's lemma ($\sum_{\theta \in \T}\mu(\{\theta\})^2 = \lim_{N\to\infty}(2N+1)^{-1}\sum_{|n|\le N}|\hat{\mu}(n)|^2$), $\mu$ is atomless. Thus in both directions of~(a), $W_\mu$ is continuous and of bounded variation with $W_\mu(0) = W_\mu(2\pi) = 0$. Integration by parts gives $\widehat{W_\mu}(n) = c_n/(2\pi i n)$ for $n \ne 0$, so $W_\mu(\theta) \sim \widehat{W_\mu}(0) + \frac{1}{\pi}\sum_{n=1}^\infty \frac{c_n}{n}\sin(n\theta)$.
+
+\emph{Part~(a), sufficiency and $\lambda_*$.} Assume $M(\mu) < \infty$. Then $\sum_{n=1}^\infty c_n/n \le \sum_{k=0}^\infty 2^{-k} s_k(\mu) \le 2 M(\mu) < \infty$, so the sine series converges uniformly and absolutely to $W_\mu(\theta) - \widehat{W_\mu}(0)$. Using $\Delta_h^2(\sin(n\theta)) = -4\sin^2(nh/2)\sin(n\theta)$, we have for every $\theta \in \R$ and $h > 0$,
+\begin{equation}\label{eq:zyg-diff}
+|\Delta_h^2 W_\mu(\theta)| \le \frac{4}{\pi}\sum_{n=1}^\infty \frac{c_n}{n}\sin^2\!\left(\frac{nh}{2}\right).
+\end{equation}
+For $h > 1$, the right-hand side is at most $\frac{8}{\pi} M(\mu) < \frac{12}{\pi} M(\mu) h$. For $0 < h \le 1$, set $K := \lfloor \log_2(1/h) \rfloor \ge 0$ (so $2^K \le 1/h < 2^{K+1}$) and split~\eqref{eq:zyg-diff} at $2^{K+1}$: using $|\sin(nh/2)| \le nh/2$ on $n < 2^{K+1}$ and $\sin^2(nh/2) \le 1$ on $n \ge 2^{K+1}$,
+\begin{align*}
+\sum_{k=0}^{K} \sum_{n \in B_k} \frac{c_n}{n}\sin^2\!\left(\frac{nh}{2}\right)
+  &\le \frac{h^2}{4}\sum_{k=0}^{K} 2^{k+1} s_k(\mu) \le \frac{h^2}{4}\,2^{K+2} M(\mu) \le M(\mu) h, \\
+\sum_{k=K+1}^{\infty} \sum_{n \in B_k} \frac{c_n}{n}\sin^2\!\left(\frac{nh}{2}\right)
+  &\le \sum_{k=K+1}^{\infty} 2^{-k} s_k(\mu) \le 2^{-K} M(\mu) < 2 M(\mu) h.
+\end{align*}
+Combining both pieces yields $\|W_\mu\|_{\Lambda_*} \le \frac{12}{\pi} M(\mu)$. If $s_k(\mu) \to 0$, given any $\varepsilon > 0$ pick $K_0$ with $s_k(\mu) \le \varepsilon$ for $k \ge K_0$; for $0 < h \le 2^{-K_0}$, the prefix $k < K_0$ contributes at most $\frac{h^2}{4}\,2^{K_0+1} M(\mu) = O_{K_0}(h^2)$ while the ranges $K_0 \le k \le K$ and $k > K$ contribute at most $\varepsilon h$ and $2\varepsilon h$, respectively, giving $\limsup_{h \to 0^+} \sup_\theta |\Delta_h^2 W_\mu(\theta)|/h \le \frac{12}{\pi}\varepsilon \to 0$, so $\mu \in \lambda_*$.
+
+\emph{Part~(a), necessity.} Suppose $\mu \in \Lambda_*$. Define the holomorphic function $H(z) := \frac{1}{\pi}\sum_{n=1}^\infty \frac{c_n}{n} z^n$ on $\D$, and set $U(\theta) := W_\mu(\theta) - \widehat{W_\mu}(0)$ and $\Phi(z) := (z\frac{d}{dz})^2 H(z) = \frac{1}{\pi}\sum_{n=1}^\infty n c_n z^n$. For $z = r e^{i\theta} \in \D$, $\operatorname{Im} H(re^{i\theta}) = (P_r * U)(\theta)$, where $P_r(t) = (1-r^2)/D(t)$ is the Poisson kernel with $D(t) = (1-r)^2 + 4r\sin^2(t/2)$. Since $P_r''$ is even with mean zero,
+\[
+-\operatorname{Im} \Phi(re^{i\theta}) = \partial_{\theta\theta}(P_r * U)(\theta) = \frac{1}{4\pi}\int_{-\pi}^{\pi} P_r''(t)\,\Delta_t^2 U(\theta)\,dt.
+\]
+Direct differentiation gives $P_r''(t) = (1-r^2)\bigl(-2r\cos t/D(t)^2 + 8r^2\sin^2 t/D(t)^3\bigr)$. Because $\sin^2 t \le 4\sin^2(t/2)$ and $4r\sin^2(t/2) \le D(t)$, we have $|P_r''(t)| \le 20 r(1-r)/D(t)^2$. Using $\sin(t/2) \ge t/\pi$ on $[0,\pi]$ yields, for every $r \in (0, 1)$,
+\[
+\int_0^\pi t |P_r''(t)|\,dt \le 20 r(1-r)\int_0^\infty \frac{t\,dt}{\bigl((1-r)^2 + \frac{4r}{\pi^2} t^2\bigr)^2} = \frac{5\pi^2}{2(1-r)},
+\]
+so $|\operatorname{Im}\Phi(re^{i\theta})| \le \frac{5\pi}{4}\frac{\|W_\mu\|_{\Lambda_*}}{1-r}$ on $\D$ (holding trivially at $r = 0$ since $\Phi(0) = 0$). Applying the Schwarz integral formula to $-i\Phi$ (with $\Phi(0)=0$) on $|z| < R := (1+\rho)/2$, and using the Poisson-kernel normalization $\frac{1}{2\pi}\int_{-\pi}^{\pi} \frac{R^2-\rho^2}{|Re^{it}-\rho|^2}\,dt = 1$, gives
+\[
+|\Phi'(\rho)| = \left|\frac{1}{2\pi}\int_{-\pi}^{\pi} \frac{2Re^{it}}{(Re^{it}-\rho)^2}\operatorname{Im}\Phi(Re^{it})\,dt\right| \le \frac{5\pi}{4}\frac{\|W_\mu\|_{\Lambda_*}}{1-R}\cdot\frac{2R}{R^2-\rho^2} \le \frac{10\pi\|W_\mu\|_{\Lambda_*}}{(1-\rho)^2},
+\]
+and integrating from $0$ to $r \in (0,1)$ yields $\frac{1}{\pi}\sum_{n=1}^\infty n c_n r^n = \Phi(r) \le \frac{10\pi\|W_\mu\|_{\Lambda_*}}{1-r}$. Evaluating at $r = 1 - 2^{-(k+1)}$ (where every $n \in B_k$ satisfies $n \le 2^{k+1} - 1$ and hence $r^n \ge (1 - 2^{-(k+1)})^{2^{k+1}-1} > e^{-1}$) gives $\frac{2^k}{e} s_k(\mu) \le 20\pi^2 \|W_\mu\|_{\Lambda_*} 2^k$, hence $M(\mu) \le 20\pi^2 e\,\|W_\mu\|_{\Lambda_*}$. If in addition $\mu \in \lambda_*$, then for any $\varepsilon > 0$ we may pick $\eta \in (0, \pi)$ with $|\Delta_t^2 U(\theta)| \le \varepsilon |t|$ for all $|t| \le \eta$; splitting the $P_r''$-integral at $|t| \le \eta$ (contributing at most $\frac{5\pi}{4}\frac{\varepsilon}{1-r}$) versus $|t| > \eta$ (where $D(t) \ge 4r\sin^2(\eta/2)$ yields $O_{\eta,\mu}(1 - r) = o((1-r)^{-1})$) shows $(1-r)\sup_\theta |\operatorname{Im}\Phi(re^{i\theta})| \to 0$ as $r \to 1^-$. The same Schwarz-integral and radial-integration step (splitting the radial integral at a fixed threshold $\rho_0 \in (0, 1)$) then gives $(1-r)\Phi(r) \to 0$, and evaluating at $r_k = 1 - 2^{-(k+1)}$ yields $s_k(\mu) \to 0$.
+
+\emph{Part~(b).} Because $a_n = 2 c_n \ge 0$, $|F'(re^{i\theta})| \le F'(r) = 2\sum_{n=1}^\infty n c_n r^{n-1}$ with equality at $\theta = 0$. Taking $r_k = 1 - 2^{-(k+1)} \in [1/2, 1)$ gives $n r_k^{n-1} > 2^k / e$ on $B_k$ and $1 - r_k^2 \ge 2^{-(k+1)}$, so $(1 - r_k^2) F'(r_k) \ge e^{-1} s_k(\mu)$; this simultaneously yields $M(\mu) \le e \|F\|_{\B}$ and shows that $F \in \B_0$ implies $s_k(\mu) \to 0$. Conversely, for any $r \in [0, 1)$,
+\begin{equation}\label{eq:bloch-dyadic}
+(1 - r^2)|F'(re^{i\theta})| \le 4(1 - r)\sum_{k=0}^\infty s_k(\mu)\,2^{k+1} r^{2^k - 1}.
+\end{equation}
+For $r \in [0, 1/2]$, $\sum_{k=0}^\infty 2^{k+1} r^{2^k - 1} \le 2 + \sum_{k=1}^\infty 2^{k+1} 2^{-(2^k - 1)} < 6$, giving $(1-r^2)|F'| \le 24 M(\mu)$. For $r \in [1/2, 1)$, $r^{2^k - 1} \le 2 r^{2^k}$ and $2^k r^{2^k} \le 2\int_{2^{k-1}}^{2^k} r^x\,dx$ ($k \ge 1$), so
+\[
+\sum_{k=0}^\infty 2^{k+1} r^{2^k - 1} \le 2 + 8\int_1^\infty r^x\,dx = 2 + \frac{8r}{\ln(1/r)} \le \frac{10}{1 - r}
+\]
+(since $\ln(1/r) \ge 1 - r$). Substituting into~\eqref{eq:bloch-dyadic} gives $\|F\|_{\B} \le 40 M(\mu)$. Finally, if $s_k(\mu) \to 0$, splitting~\eqref{eq:bloch-dyadic} at any fixed $K_0$ with $\sup_{k \ge K_0} s_k(\mu) \le \varepsilon$ shows $\limsup_{r \to 1^-} \sup_\theta (1-r^2)|F'(re^{i\theta})| \le 40\varepsilon \to 0$, so $F \in \B_0$.
+\end{proof}
+
+\section{A purely singular little-Zygmund measure with non-negative Fourier coefficients}\label{sec:counterexample}
+
+In this section we prove Theorem~\ref{thm:main-counterexample}, which simultaneously refutes the first part of Holland's Problem~5.69 and answers Holland's Problem~8.13 affirmatively in the strongest form: inside the little Zygmund class $\lambda_*$ (equivalently, the little Bloch space $\B_0$). We also record two short related constructions: localization to an arbitrary interval $[-\delta, \delta]$ with \emph{strictly} positive Fourier--Stieltjes coefficients (Corollary~\ref{cor:strict-pos}), and an absolutely continuous counterexample to Problem~5.69 given by a single analytic square (Proposition~\ref{prop:ac-square}).
+
+Why do classical Riesz products $\prod_k (1 + a_k\cos(n_k\theta))$ fail here? By Duren~\cite{Duren1965} and Holland--Twomey~\cite{HollandTwomey1976}, a classical lacunary Riesz product ($n_{k+1}/n_k \ge 3$) belongs to $\Lambda_*$ only when $\sum a_k^2 < \infty$, which forces an $L^2$ density. The key idea of Theorem~\ref{thm:main-counterexample} is to replace single cosine factors by \emph{non-flat lacunary analytic squares} $Q_R = \bigl|\sum_{j=1}^R a_j e^{i 16^j \theta}\bigr|^2$ with non-uniform, harmonic-decay weights $a_j = (j H_R)^{-1/2}$. Each factor has dyadic block sums bounded by $2/H_R \to 0$ yet maintains a second moment $\int Q_R^2\,dm \approx 2$ uniformly in $R$ and a uniformly bounded third moment $\int Q_R^3\,dm \le 6$. Iterating widely dilated copies $X_t(\theta) = Q_{R_t}(L_t\theta)$ drives the $L^2$ norm to infinity geometrically while keeping all dyadic block sums decaying to zero and separating all moments up to order three, which forces pure singularity via Borel--Cantelli.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-counterexample}]
+We construct the measure $\mu$ in five elementary steps.
+
+\emph{Step 1: The lacunary analytic-square building block $Q_R$.}
+For any integer $R \ge 2$, let $H_R := \sum_{j=1}^R j^{-1}$ be the $R$-th harmonic number, set $a_j := (j H_R)^{-1/2} > 0$ and $d_j := 16^j$ for $1 \le j \le R$, and define the non-negative even trigonometric polynomial
+\begin{equation}\label{eq:QR}
+Q_R(\theta) := \left|\sum_{j=1}^R a_j e^{i d_j \theta}\right|^2 = 1 + 2\sum_{1 \le i < j \le R} a_i a_j \cos\!\bigl((d_j - d_i)\theta\bigr).
+\end{equation}
+By construction, $Q_R \ge 0$, $\widehat{Q_R}(0) = \sum_{j=1}^R a_j^2 = 1$, and $\widehat{Q_R}(n) \ge 0$ for every $n \in \Z$.
+
+For $1 \le i < j \le R$, the positive differences $d_j - d_i = 16^j - 16^i$ are pairwise distinct: indeed, if $j = j'$ and $i \ne i'$ then $|(d_j - d_i) - (d_j - d_{i'})| = |16^{i'} - 16^i| \ge 240$, while if $j > j'$ then $(d_j - d_i) - (d_{j'} - d_{i'}) \ge 15\cdot 16^{j-1} - 16^{j-1} = 14\cdot 16^{j-1} \ge 3584$. Thus distinct frequencies in $\operatorname{supp}(\widehat{Q_R})$ are separated by at least $240$. Moreover, each difference with top index $j \ge 2$ satisfies
+\[
+2^{4j-1} < \frac{15}{16}\,16^j \le d_j - d_i \le 16^j - 16 < 2^{4j},
+\]
+so it lies strictly inside the single dyadic block $B_{4j-1}$, with distinct $j$ occupying distinct blocks. Since $t \mapsto t^{-1/2}$ is decreasing on $(0, \infty)$, we have $\sum_{i=1}^{j-1} i^{-1/2} < \int_0^{j-1} t^{-1/2}\,dt = 2\sqrt{j-1} < 2\sqrt{j}$, and hence each occupied positive block has sum
+\begin{equation}\label{eq:QR-block}
+\sum_{n \in B_{4j-1}} \widehat{Q_R}(n) = a_j \sum_{i=1}^{j-1} a_i = \frac{1}{H_R\sqrt{j}}\sum_{i=1}^{j-1} \frac{1}{\sqrt{i}} < \frac{2}{H_R}.
+\end{equation}
+Because all nonzero frequencies $\pm(d_j - d_i)$ are distinct and $\max_j a_j^2 = 1/H_R$, Parseval's identity gives
+\begin{equation}\label{eq:QR-L2}
+\int_{\T} Q_R^2\,dm = 1 + 2\sum_{1 \le i < j \le R} a_i^2 a_j^2 = 2 - \sum_{j=1}^R a_j^4 \ge 2 - \frac{1}{H_R}.
+\end{equation}
+For the third moment, expand $\bigl(\sum_{j=1}^R a_j e^{i 16^j \theta}\bigr)^3 = \sum_{j_1, j_2, j_3 = 1}^R a_{j_1} a_{j_2} a_{j_3} e^{i(16^{j_1} + 16^{j_2} + 16^{j_3})\theta}$. In base~$16$, every sum $16^{j_1} + 16^{j_2} + 16^{j_3}$ has digit sum $3 < 16$ and hence no carries; the exponent therefore determines the unordered multiset $S = \{j_1, j_2, j_3\}$ uniquely. Letting $m_S \in \{1, 3, 6\}$ be the number of ordered triples realizing $S$, Parseval's identity yields
+\begin{equation}\label{eq:QR-L3}
+\int_{\T} Q_R^3\,dm = \sum_S m_S^2 \prod_{j \in S} a_j^2 \le 6 \sum_S m_S \prod_{j \in S} a_j^2 = 6\left(\sum_{j=1}^R a_j^2\right)^3 = 6.
+\end{equation}
+
+\emph{Step 2: Inductive dilated products and decaying dyadic block sums.}
+Set $P_0 \equiv 1$ (with degree $D_0 := 0$). Inductively for $t = 1, 2, \dots$, let $D_{t-1} := \deg(P_{t-1})$, choose an integer $R_t \ge 2$ large enough that
+\[
+H_{R_t} \ge \max\!\bigl(4,\; 2 t\, P_{t-1}(0)\bigr),
+\]
+and choose a power of two $L_t = 2^{\ell_t} > 8(D_{t-1} + 1)$. Define
+\[
+X_t(\theta) := Q_{R_t}(L_t\theta), \qquad P_t(\theta) := P_{t-1}(\theta) X_t(\theta).
+\]
+Each $P_t$ is a non-negative even trigonometric polynomial with $\widehat{P_t} = \widehat{P_{t-1}} * \widehat{X_t} \ge 0$. Every frequency in $\operatorname{supp}(\widehat{P_t})$ has the form $L_t n + h$ with $n \in \operatorname{supp}(\widehat{Q_{R_t}})$ and $|h| \le D_{t-1} < L_t/8$. Since distinct frequencies of $Q_{R_t}$ differ by at least $240$, the translates $L_t n + [-D_{t-1}, D_{t-1}]$ are pairwise disjoint:
+\begin{itemize}
+\item For $n = 0$, the frequencies stay in $[-D_{t-1}, D_{t-1}]$ and $\widehat{P_t}(h) = \widehat{P_{t-1}}(h)$ identically for all $|h| \le D_{t-1}$.
+\item For $n < 0$, we have $n \le -240$ and hence $L_t n + h \le -240 L_t + D_{t-1} < 0$, so negative frequencies of $X_t$ never contribute to positive frequencies of $P_t$.
+\item For $n = d_j - d_i > 0$ ($1 \le i < j \le R_t$), since $d_j \ge 16^2 = 256$ and $|h| < L_t/8$,
+\[
+2^{\ell_t + 4j - 1} = \frac{1}{2} L_t d_j < L_t\!\left(\frac{15}{16} d_j - \frac{1}{8}\right) \le L_t(d_j - d_i) + h \le L_t\!\left(d_j - 16 + \frac{1}{8}\right) < L_t d_j = 2^{\ell_t + 4j}.
+\]
+\end{itemize}
+Because $2^{\ell_t + 4j - 1} \ge 128 L_t > D_{t-1}$, each $j \in \{2, \dots, R_t\}$ populates the single fresh dyadic block $B_{\ell_t + 4j - 1}$ strictly above all blocks of $P_{t-1}$ (see Figure~\ref{fig:dyadic-isolation}). Since $\sum_{|h| \le D_{t-1}} \widehat{P_{t-1}}(h) = P_{t-1}(0)$, inequality~\eqref{eq:QR-block} gives
+\begin{equation}\label{eq:Pt-block}
+\sum_{n \in B_{\ell_t + 4j - 1}} \widehat{P_t}(n) = P_{t-1}(0)\cdot a_j \sum_{i=1}^{j-1} a_i < P_{t-1}(0)\cdot\frac{2}{H_{R_t}} \le \frac{1}{t}.
+\end{equation}
+Thus every positive dyadic block sum of $P_t$ is at most $1$, and every block populated at stage $t$ has sum at most $1/t$.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  activeblock/.style={draw=accentBlue!90!black, fill=accentBlue!22, line width=0.75pt},
+  emptyblock/.style={draw=black!35, fill=black!4, line width=0.4pt},
+  oldblock/.style={draw=accentAmber!85!black, fill=accentAmber!25, line width=0.75pt},
+  freqtick/.style={draw=accentBlue!95!black, line width=1.0pt}
+]
+
+\def\bw{0.92}
+\def\yA{4.10}
+\def\hA{0.76}
+
+\node[anchor=west, font=\small\bfseries] at (-0.15, {\yA+\hA+1.15})
+  {(a) Single lacunary square $Q_R(\theta) = \bigl|\sum_{j=1}^R a_j e^{i 16^j\theta}\bigr|^2$ on the $\log_2$-frequency axis};
+
+\foreach \idx/\lbl/\isact in {
+  0/$B_6$/0, 1/$B_7$/1, 2/$B_8$/0, 3/$B_9$/0,
+  4/$B_{10}$/0, 5/$B_{11}$/1, 6/$B_{12}$/0, 7/$B_{13}$/0,
+  8/$B_{14}$/0, 9/$B_{15}$/1, 10/$B_{16}$/0, 11/$B_{17}$/0
+}{
+  \ifnum\isact=1
+    \filldraw[activeblock] (\idx*\bw, \yA) rectangle ({(\idx+1)*\bw}, {\yA+\hA});
+  \else
+    \filldraw[emptyblock] (\idx*\bw, \yA) rectangle ({(\idx+1)*\bw}, {\yA+\hA});
+  \fi
+  \node[font=\scriptsize, anchor=north] at ({(\idx+0.5)*\bw}, {\yA-0.06}) {\lbl};
+}
+
+\fill[accentBlue!70] ({1*\bw + 0.72*\bw}, \yA) rectangle ({1*\bw + 0.96*\bw}, {\yA+\hA});
+\draw[freqtick] ({1*\bw + 0.84*\bw}, \yA) -- ({1*\bw + 0.84*\bw}, {\yA+\hA+0.12});
+\node[font=\scriptsize, anchor=south, text=accentBlue!85!black] at ({1*\bw + 0.50*\bw}, {\yA+\hA+0.14}) {$j=2$};
+\node[font=\scriptsize, anchor=south] at ({1*\bw + 0.50*\bw}, {\yA+\hA+0.44}) {$16^2{-}16$};
+
+\fill[accentBlue!70] ({5*\bw + 0.72*\bw}, \yA) rectangle ({5*\bw + 0.97*\bw}, {\yA+\hA});
+\draw[freqtick] ({5*\bw + 0.79*\bw}, \yA) -- ({5*\bw + 0.79*\bw}, {\yA+\hA+0.12});
+\draw[freqtick] ({5*\bw + 0.92*\bw}, \yA) -- ({5*\bw + 0.92*\bw}, {\yA+\hA+0.12});
+\node[font=\scriptsize, anchor=south, text=accentBlue!85!black] at ({5*\bw + 0.50*\bw}, {\yA+\hA+0.14}) {$j=3$};
+\node[font=\scriptsize, anchor=south] at ({5*\bw + 0.50*\bw}, {\yA+\hA+0.44}) {$16^3{-}16^i\;(i<3)$};
+
+\fill[accentBlue!70] ({9*\bw + 0.72*\bw}, \yA) rectangle ({9*\bw + 0.98*\bw}, {\yA+\hA});
+\draw[freqtick] ({9*\bw + 0.77*\bw}, \yA) -- ({9*\bw + 0.77*\bw}, {\yA+\hA+0.12});
+\draw[freqtick] ({9*\bw + 0.86*\bw}, \yA) -- ({9*\bw + 0.86*\bw}, {\yA+\hA+0.12});
+\draw[freqtick] ({9*\bw + 0.94*\bw}, \yA) -- ({9*\bw + 0.94*\bw}, {\yA+\hA+0.12});
+\node[font=\scriptsize, anchor=south, text=accentBlue!85!black] at ({9*\bw + 0.50*\bw}, {\yA+\hA+0.14}) {$j=4$};
+\node[font=\scriptsize, anchor=south] at ({9*\bw + 0.50*\bw}, {\yA+\hA+0.44}) {$16^4{-}16^i\;(i<4)$};
+
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, black!70, line width=0.6pt]
+  ({2*\bw+0.06}, {\yA-0.52}) -- ({5*\bw-0.06}, {\yA-0.52})
+  node[midway, below=4pt, font=\scriptsize, align=center, text=black!75]
+  {3 empty buffer blocks\\($B_{4j}, B_{4j+1}, B_{4j+2}$)};
+
+\node[anchor=north east, font=\scriptsize, align=left, draw=accentBlue!70, fill=accentBlue!6, rounded corners=2pt, inner sep=4pt]
+  at ({12*\bw+0.05}, {\yA-0.48}) {Active $B_{4j-1}$: $(15/16)\,2^{4j}\!\le\! 16^j{-}16^i \!<\! 2^{4j}$,\\block mass $\sum_{B_{4j-1}}\widehat{Q_R} < 2/H_R$.};
+
+\def\yB{0.05}
+\def\hB{0.76}
+
+\node[anchor=west, font=\small\bfseries] at (-0.15, {\yB+\hB+1.22})
+  {(b) Dilated product $P_t(\theta) = P_{t-1}(\theta)\,Q_{R_t}(L_t\theta)$ with $L_t = 2^{\ell_t} > 8(D_{t-1}+1)$};
+
+\filldraw[oldblock] (0.00, \yB) rectangle (2.00, {\yB+\hB});
+\node[font=\scriptsize, align=center] at (1.00, {\yB+0.5*\hB}) {Preserved\\$\operatorname{supp}(\widehat{P_{t-1}})$};
+\node[font=\scriptsize, anchor=north] at (0.00, {\yB-0.06}) {$0$};
+\node[font=\scriptsize, anchor=north] at (2.00, {\yB-0.06}) {$D_{t-1}$};
+
+\draw[black!55, dashed, line width=0.6pt] (2.00, {\yB+0.5*\hB}) -- (4.16, {\yB+0.5*\hB});
+\node[font=\scriptsize, fill=white, inner sep=2pt, text=black!75] at (3.08, {\yB+0.5*\hB}) {gap $> 127 L_t$};
+
+\def\xStart{4.16}
+\def\bwB{0.98}
+\foreach \idx/\lbl/\isact in {
+  0/$B_{\ell_t+7}$/1, 1/$B_{\ell_t+8}$/0, 2/$B_{\ell_t+9}$/0, 3/$B_{\ell_t+10}$/0,
+  4/$B_{\ell_t+11}$/1, 5/$B_{\ell_t+12}$/0, 6/$\cdots$/0
+}{
+  \ifnum\isact=1
+    \filldraw[activeblock] ({\xStart+\idx*\bwB}, \yB) rectangle ({\xStart+(\idx+1)*\bwB}, {\yB+\hB});
+  \else
+    \filldraw[emptyblock] ({\xStart+\idx*\bwB}, \yB) rectangle ({\xStart+(\idx+1)*\bwB}, {\yB+\hB});
+  \fi
+  \node[font=\scriptsize, anchor=north] at ({\xStart+(\idx+0.5)*\bwB}, {\yB-0.06}) {\lbl};
+}
+
+\fill[accentBlue!55] ({\xStart + 0.54*\bwB}, \yB) rectangle ({\xStart + 0.96*\bwB}, {\yB+\hB});
+\draw[accentBlue!95!black, thick] ({\xStart + 0.75*\bwB}, \yB) -- ({\xStart + 0.75*\bwB}, {\yB+\hB});
+
+\fill[accentBlue!55] ({\xStart + 4*\bwB + 0.54*\bwB}, \yB) rectangle ({\xStart + 4*\bwB + 0.96*\bwB}, {\yB+\hB});
+\draw[accentBlue!95!black, thick] ({\xStart + 4*\bwB + 0.75*\bwB}, \yB) -- ({\xStart + 4*\bwB + 0.75*\bwB}, {\yB+\hB});
+
+\node[font=\scriptsize, anchor=south, text=accentBlue!85!black] (pack1)
+  at ({\xStart + 2.75*\bwB}, {\yB+\hB+0.42})
+  {$L_t(16^j - 16^i) + h \in (\tfrac{1}{2}L_t 16^j,\, L_t 16^j) \subset B_{\ell_t+4j-1}$};
+\draw[->, thin, accentBlue!85!black] ([xshift=-1.45cm]pack1.south) -- ({\xStart + 0.75*\bwB}, {\yB+\hB+0.04});
+\draw[->, thin, accentBlue!85!black] ([xshift=1.45cm]pack1.south) -- ({\xStart + 4*\bwB + 0.75*\bwB}, {\yB+\hB+0.04});
+
+\node[font=\scriptsize, anchor=north, text=black!80] at (5.50, {\yB-0.56})
+  {Old coefficients $\widehat{P_{t-1}}(h)$ ($|h|\le D_{t-1}$) are frozen; each fresh block $B_{\ell_t+4j-1}$ has total mass $< P_{t-1}(0)\cdot 2/H_{R_t} \le 1/t$.};
+
+\end{tikzpicture}
+\caption{Dyadic block isolation in the proof of Theorem~\ref{thm:main-counterexample} (where $H_R := \sum_{j=1}^R j^{-1}$ and $D_{t-1} := \deg(P_{t-1})$). \textbf{(a)}~In the building block $Q_R$, every positive difference $16^j - 16^i$ ($1 \le i < j \le R$) falls in $[\frac{15}{16}\cdot 2^{4j}, 2^{4j}) \subset B_{4j-1}$ (shaded dark blue), leaving three empty buffer blocks between consecutive active blocks and capping each block sum at $< 2/H_R$. \textbf{(b)}~Multiplying $P_{t-1}$ by $Q_{R_t}(L_t\theta)$ with $L_t = 2^{\ell_t} > 8(D_{t-1}+1)$ broadens each frequency by $|h| \le D_{t-1} < L_t/8$ yet keeps every new positive frequency strictly inside its single fresh dyadic block $B_{\ell_t+4j-1}$, preserving all earlier coefficients and driving block sums to~$0$.}
+\label{fig:dyadic-isolation}
+\end{figure}
+
+\emph{Step 3: Moment separation up to power~$3$, the limit measure $\mu$, and $\hat{\mu} \notin \ell^2$.}
+We claim that for any $T \ge 1$ and any integers $0 \le e_1, \dots, e_T \le 3$,
+\begin{equation}\label{eq:moment-sep}
+\int_{\T} \prod_{i=1}^T X_i^{e_i}\,dm = \prod_{i=1}^T \int_{\T} X_i^{e_i}\,dm.
+\end{equation}
+Indeed, if all $e_i = 0$ this is trivial. Otherwise let $i$ be the largest index with $e_i \ge 1$. Non-negativity of $\widehat{X_s}$ prevents cancellation of top frequencies, so $\deg(P_{i-1}) = \sum_{s=1}^{i-1} \deg(X_s)$ and hence $\deg\bigl(\prod_{s < i} X_s^{e_s}\bigr) \le 3\sum_{s < i}\deg(X_s) = 3 D_{i-1} < L_i$. On the other hand, every nonzero frequency of $X_i^{e_i}$ is a nonzero multiple of $L_i$ and thus has magnitude at least $L_i$. Only the constant term $\int_{\T} X_i^{e_i}\,dm$ of $X_i^{e_i}$ can pair with $\prod_{s < i} X_s^{e_s}$ to produce frequency~$0$, and downward induction on $i$ yields~\eqref{eq:moment-sep}.
+
+Taking $e_1 = \dots = e_t = 1$ shows that $P_t\,dm$ is a Borel probability measure on $\T$. For every $n \in \Z$, $\widehat{P_t}(n)$ is eventually constant (once $D_t \ge |n|$). By weak-$*$ compactness of Borel probability measures on $\T$ and density of trigonometric polynomials in $C(\T)$, there is a unique even Borel probability measure $\mu$ on $\T$ such that $P_t\,dm \stackrel{*}{\rightharpoonup} \mu$, with $\hat{\mu}(n) = \widehat{P_t}(n) \ge 0$ for $|n| \le D_t$. By~\eqref{eq:Pt-block}, $s_k(\mu) \le 1$ for all $k \ge 0$ and $\lim_{k \to \infty} s_k(\mu) = 0$.
+
+Applying~\eqref{eq:moment-sep} with $e_1 = \dots = e_t = 2$ and~\eqref{eq:QR-L2} (noting $H_{R_s} \ge 4$) yields
+\[
+1 + 2\sum_{n=1}^{D_t} \hat{\mu}(n)^2 = \int_{\T} P_t^2\,dm = \prod_{s=1}^t \int_{\T} Q_{R_s}^2\,dm \ge \left(\frac{7}{4}\right)^t \xrightarrow{t \to \infty} +\infty,
+\]
+proving $\sum_{n=1}^\infty \hat{\mu}(n)^2 = +\infty$. Conversely, for every $q > 2$, the pairwise disjointness of the translates $L_s n + [-D_{s-1}, D_{s-1}]$ gives
+\[
+\sum_{n \in \Z} \widehat{P_t}(n)^q = \prod_{s=1}^t \left(1 + 2\sum_{1 \le i < j \le R_s} a_{s,i}^q a_{s,j}^q\right) \le \prod_{s=1}^t \left(1 + \frac{\zeta(q/2)^2}{H_{R_s}^q}\right),
+\]
+where $a_{s,j} := (j H_{R_s})^{-1/2}$. Since $H_{R_s} \ge 2s P_{s-1}(0) \ge 2s$ (as $P_{s-1}(0) \ge \widehat{P_{s-1}}(0) = 1$) and $q > 2$, the infinite product converges, so $\hat{\mu} \in \ell^q(\Z)$ for every $q > 2$.
+
+\emph{Step 4: Pure singularity $\mu \perp m$.}
+Under $m$,~\eqref{eq:moment-sep} gives $\E_m[X_i] = 1$, $\operatorname{Cov}_m(X_i, X_j) = 0$ for $i \ne j$, and $\operatorname{Var}_m(X_i) = \int Q_{R_i}^2\,dm - 1 \le 1 \le 6$. Under $\mu$, because each $X_i$ is continuous, testing $X_i$, $X_i X_j$ ($i \ne j$), and $X_i^2$ against $P_T\,dm$ with $T \ge \max(i, j)$ (all exponents in $\{1, 2, 3\}$) and letting $T \to \infty$ via~\eqref{eq:moment-sep},~\eqref{eq:QR-L2}, and~\eqref{eq:QR-L3} gives
+\[
+\E_\mu[X_i] = \int_{\T} Q_{R_i}^2\,dm \ge \frac{7}{4}, \qquad \operatorname{Cov}_\mu(X_i, X_j) = 0 \;\; (i \ne j), \qquad \operatorname{Var}_\mu(X_i) \le \int_{\T} Q_{R_i}^3\,dm \le 6.
+\]
+Define the averages $A_k := 2^{-k}\sum_{i=1}^{2^k} X_i$ ($k \ge 1$). By pairwise uncorrelatedness, $\operatorname{Var}_\nu(A_k) \le 6\cdot 2^{-k}$ for both $\nu \in \{m, \mu\}$. Chebyshev's inequality gives $\nu\bigl(|A_k - \E_\nu[A_k]| \ge k^{-1}\bigr) \le 6 k^2 2^{-k}$, which is summable in $k$, so the Borel--Cantelli lemma yields $A_k - \E_\nu[A_k] \to 0$ $\nu$-almost everywhere. Consequently $A_k \to 1$ $m$-a.e., whereas $\liminf_{k \to \infty} A_k \ge 7/4$ $\mu$-a.e. Thus $m$ and $\mu$ concentrate on disjoint Borel sets, proving $\mu \perp m$.
+
+\emph{Step 5: Little Zygmund and little Bloch regularity.}
+Since $s_k(\mu) \to 0$, Lemma~\ref{lem:dyadic} implies immediately that $\mu$ is atomless, $\mu \in \lambda_* \subset \Lambda_*$, and its Herglotz function $F(z) = 1 + 2\sum_{n=1}^\infty \hat{\mu}(n) z^n$ satisfies $\operatorname{Re} F > 0$ on $\D$ and $F \in \B_0 \subset \B$, with $\sum_{n=1}^\infty a_n^2 = 4\sum_{n=1}^\infty \hat{\mu}(n)^2 = +\infty$. (In addition, $\mu \perp m$ implies $F \notin H^1(\D)$ by the F.~and~M.~Riesz theorem.)
+\end{proof}
+
+\begin{corollary}[Full support and arbitrary {$[-\delta, \delta]$} localization with $\hat{\mu} > 0$ strictly]\label{cor:strict-pos}
+The measure $\mu$ of Theorem~\ref{thm:main-counterexample} has full topological support $\operatorname{supp}(\mu) = \T$. Moreover, for every $\delta \in (0, \pi)$, there exists an even, positive, purely singular, atomless Borel probability measure $\mu_\delta \in \lambda_*$ supported exactly on $[-\delta, \delta]$ such that $\widehat{\mu_\delta}(n) > 0$ strictly for every $n \in \Z$ and $\widehat{\mu_\delta} \notin \ell^2(\Z)$.
+\end{corollary}
+
+\begin{proof}
+For any fixed $t \ge 1$, the tail products $\prod_{s=t+1}^T X_s\,dm$ converge weak-$*$ to a probability measure $\nu_t$ satisfying $\mu = P_t\,\nu_t$. Applying Steps~2--5 starting at stage~$t+1$ shows that $\nu_t$ is atomless, and since $L_{t+1} \mid L_s$ for every $s > t$ (all $L_s$ being increasing powers of two), $\nu_t$ is invariant under rotation by $2\pi/L_{t+1}$. Any open arc $I \subset \T$ of length greater than $2\pi/L_{t+1}$ therefore has $\nu_t(I) \ge 1/L_{t+1} > 0$; since $P_t$ is a nonzero trigonometric polynomial (hence has finitely many zeros), $\mu(I) > 0$. As $L_{t+1} \to \infty$, $\operatorname{supp}(\mu) = \T$ (that is, every open arc meets the dense Lebesgue-null Borel set carrying the full mass of $\mu$).
+
+Now fix $\delta \in (0, \pi)$ and let $\psi_\delta(x) := e^{-x/\delta}\mathbf{1}_{[0, \delta]}(x)$ on $[-\pi, \pi)$. Its periodic autocorrelation $H_\delta := \psi_\delta * \widetilde{\psi_\delta}$ (where $\widetilde{\psi_\delta}(x) = \psi_\delta(-x)$) is continuous, even, strictly positive on $(-\delta, \delta)$, and supported exactly on $[-\delta, \delta]$ (no wraparound occurs since $2\delta < 2\pi$). A direct integration gives
+\[
+h_\ell := \widehat{H_\delta}(\ell) = |\widehat{\psi_\delta}(\ell)|^2 = \frac{\delta^2 |1 - e^{-1 - i\ell\delta}|^2}{4\pi^2(1 + (\ell\delta)^2)} \qquad (\ell \in \Z).
+\]
+Because $|e^{-1 - i\ell\delta}| = e^{-1} < 1$, we have $0 < h_\ell \le C_\delta / (1 + \ell^2)$ for every $\ell \in \Z$. Since $\sum_{\ell \in \Z} h_\ell < \infty$, the Fourier series of $H_\delta$ converges uniformly, so $Z := \int_{\T} H_\delta\,d\mu = \sum_{\ell \in \Z} h_\ell \hat{\mu}(-\ell) \ge h_0 > 0$. Setting $d\mu_\delta := Z^{-1} H_\delta\,d\mu$ produces an even, positive, purely singular, atomless probability measure with $\operatorname{supp}(\mu_\delta) = [-\delta, \delta]$,
+\[
+\widehat{\mu_\delta}(n) = Z^{-1}\sum_{\ell \in \Z} h_\ell \hat{\mu}(n - \ell) \ge Z^{-1}\max\!\bigl(h_n,\; h_0 \hat{\mu}(n)\bigr) > 0 \qquad (\forall n \in \Z),
+\]
+and hence $\widehat{\mu_\delta} \notin \ell^2(\Z)$. To check $\mu_\delta \in \lambda_*$, fix $k \ge 1$ and split the convolution sum for $\sum_{n \in B_k} \widehat{\mu_\delta}(n)$ at $|\ell| \le 2^{k-1}$ versus $|\ell| > 2^{k-1}$. For $|\ell| \le 2^{k-1}$, we have $n - \ell \in B_{k-1} \cup B_k \cup B_{k+1}$, contributing at most $Z^{-1}(\sum_\ell h_\ell)(s_{k-1}(\mu) + s_k(\mu) + s_{k+1}(\mu)) \to 0$. For any fixed $|\ell| > 2^{k-1}$, the shifted interval $B_k - \ell$ has length $2^k$, so it meets at most $2k + 2$ signed dyadic blocks $\pm B_j$ together with $\{0\}$, giving $\sum_{n \in B_k} \hat{\mu}(n - \ell) \le 1 + (2k + 2) M(\mu)$. Summing against $h_\ell \le C_\delta/(1 + \ell^2)$ over $|\ell| > 2^{k-1}$ adds $O_\delta(k 2^{-k}) \to 0$. Hence $s_k(\mu_\delta) \to 0$, and Lemma~\ref{lem:dyadic} yields $\mu_\delta \in \lambda_*$.
+\end{proof}
+
+Finally, the failure of Problem~5.69 is not caused solely by singularity: an absolutely continuous probability density in $\lambda_*$ can also fail to lie in $L^2(\T)$.
+
+\begin{proposition}[Absolutely continuous single-square counterexample to Problem~5.69(a)]\label{prop:ac-square}
+There exists $G \in H^2(\D)$ with non-negative Taylor coefficients $\hat{G}(n) \ge 0$ for all $n \ge 0$ such that the probability density $P := |G|^2 / \|G\|_2^2 \in L^1(\T) \setminus L^2(\T)$ satisfies $\hat{P}(n) \ge 0$ for all $n \in \Z$ and $\lim_{k \to \infty} s_k(P) = 0$ (hence $P\,dm \in \lambda_* \subset \Lambda_*$).
+\end{proposition}
+
+\begin{proof}
+We first note a finite building block: given any $T > 0$ and $\eta > 0$, take a finite analytic factor $A(\theta) = \prod_{s=1}^t \bigl(\sum_{j=1}^{R_s} a_{s,j} e^{i L_s 16^j \theta}\bigr)$ from Theorem~\ref{thm:main-counterexample} with $P_t = |A|^2$, $\hat{A} \ge 0$, $\|A\|_2 = 1$, $\int |A|^4\,dm \ge T$, and $s_k(|A|^2) \le 1$ for all $k$. Choose a power of two $L = 2^\ell > 8(\deg A + \deg(|A|^2) + 1)$ and $R \ge 2$ with $H_R \ge \max\bigl(4,\, 2 A(0)^2,\, (A(0)/\eta)^2\bigr)$, and set
+\[
+\Phi(\theta) := A(\theta)\sum_{j=1}^R (j H_R)^{-1/2} e^{i L 16^j \theta}.
+\]
+Then $\hat{\Phi} \ge 0$, $\hat{\Phi}(0) = 0$, $\|\Phi\|_2 = 1$, $\int |\Phi|^4\,dm = \int |A|^4\,dm \cdot \int Q_R^2\,dm \ge \frac{7}{4} T > T$ (by~\eqref{eq:moment-sep}), and $s_k(|\Phi|^2) \le 1$ for all $k$. Moreover, every frequency of $\Phi$ takes the form $L 16^j + h$ ($0 \le h \le \deg A < L/8$), which lies in $B_{\ell + 4j}$; thus distinct $j$ occupy distinct blocks, and every dyadic block sum of $\Phi$ itself satisfies $\sum_{n \in B_k} \hat{\Phi}(n) \le A(0)/\sqrt{H_R} \le \eta$.
+
+Now construct $\Phi_s$ and powers of two $D_s$ inductively for $s = 1, 2, \dots$. Put $\lambda_s := 2^{-s}$ and $G_{s-1} := \sum_{r=1}^{s-1} \lambda_r \Phi_r(D_r\,\cdot)$ (with $G_0 \equiv 0$). Choose $\Phi_s$ as above with $T = 2^{4s}$ and $\eta_s := \bigl(2\max(1, G_{s-1}(0))\bigr)^{-1}$, and choose a power of two $D_s > 4(\deg G_{s-1} + 1)$. Because $\hat{\Phi}_s(0) = 0$, the summands $\lambda_s \Phi_s(D_s\,\cdot)$ have pairwise disjoint positive frequency supports, so $G_s \to G := \sum_{s=1}^\infty \lambda_s \Phi_s(D_s\,\cdot)$ in $H^2(\D)$ with $\|G\|_2^2 = \sum_{s=1}^\infty 4^{-s} = 1/3$ and $\hat{G} \ge 0$. Hence $|G_s|^2 \to |G|^2$ in $L^1(\T)$ with $\widehat{|G|^2} \ge 0$.
+
+For each $s \ge 1$, set $Q_s := |\Phi_s(D_s\,\cdot)|^2$ and write $|G_s|^2 - |G_{s-1}|^2 = \lambda_s^2 Q_s + \lambda_s\bigl(\Phi_s(D_s\,\cdot)\overline{G_{s-1}} + \overline{\Phi_s(D_s\,\cdot)} G_{s-1}\bigr)$. The self-term contributes at most $\lambda_s^2 = 4^{-s}$ to any positive dyadic block. For the cross-term, positive frequencies arise solely from $\lambda_s \Phi_s(D_s\,\cdot)\overline{G_{s-1}}$ (with coefficient $\lambda_s$) at frequencies $D_s n - h > 0$ where $n \in \operatorname{supp}(\hat{\Phi}_s)$ ($n \ge 1$) and $0 \le h \le \deg G_{s-1} < D_s/4$; since $h < D_s n/4$, each dyadic block $B_k$ meets translates from at most two dyadic blocks of $\Phi_s$, adding at most $2\lambda_s \eta_s G_{s-1}(0) \le 2^{-s}$ to $s_k(|G_s|^2 - |G_{s-1}|^2)$. By subadditivity of $s_k$ on the $L^1$-convergent telescoping series $|G|^2 = \sum_{s=1}^\infty (|G_s|^2 - |G_{s-1}|^2)$, the fact that $\sum_{s=1}^\infty (2^{-s} + 4^{-s}) < \infty$, and the finite degree of each $G_s$, we obtain $\lim_{k \to \infty} s_k(|G|^2) = 0$. Finally, non-negativity of all correlations gives $\widehat{|G|^2}(n) \ge \sum_{s=1}^\infty \lambda_s^2 \widehat{Q_s}(n)$ for every $n \in \Z$, so by Parseval's identity,
+\[
+\int_{\T} |G|^4\,dm \ge \sum_{s=1}^\infty \lambda_s^4 \int_{\T} |\Phi_s|^4\,dm \ge \sum_{s=1}^\infty 2^{-4s}\cdot 2^{4s} = +\infty.
+\]
+Setting $P := |G|^2 / \|G\|_2^2$ completes the proof.
+\end{proof}
+
+
+\section{General Bloch functions with positive real part: proof of Theorem~\ref{thm:bloch-l4}}
+\label{sec:bloch-l4}
+
+Even though Problem~5.69 has a negative answer when $a_n \ge 0$, its general consequence asked by Holland~\cite{BBH84,HL19}---whether every Bloch function $F(z) = \sum_{n=0}^{\infty} a_n z^n$ with $\operatorname{Re} F > 0$ on $\mathbb{D}$ satisfies $\sum_{n=1}^{\infty} |a_n|^4 < \infty$---turns out to be true.
+In fact, we obtain an explicit quadratic $\ell^4$ bound together with $\ell^q$ summability for all $q > 3$ and an iterated-logarithm weighted estimate at the Hausdorff--Young endpoint $q = 3$.
+
+The key device is to apply Green's identity directly to convex and concave functions of the positive harmonic real part $u = \operatorname{Re} F$, rather than to powers of $|F|$.
+Because $u$ is harmonic and strictly positive on $\mathbb{D}$, its Laplacian identities require no control of the harmonic conjugate $\operatorname{Im} F$ and avoid all trigonometric blow-up factors as $q \to 3^+$.
+
+\begin{lemma}[Real-part harmonic Green--Hardy--Stein identity]
+\label{lem:green-hardy-stein}
+Let $F = u + iv$ be holomorphic on $\mathbb{D}$ with $u = \operatorname{Re} F > 0$ on $\mathbb{D}$ and $u(0) = 1$.
+For every $R \in (0, 1)$, the following identities hold:
+\begin{enumerate}
+  \item[\textup{(i)}] For every $\alpha \in (0, 1)$,
+  \begin{equation}
+  \label{eq:ghs-alpha}
+    \alpha(1 - \alpha)
+    \int_0^R \left(\int_{\mathbb{T}} \frac{|F'(r e^{i\theta})|^2}{u(r e^{i\theta})^{2 - \alpha}}\, dm(\theta)\right)
+    \ln\!\left(\frac{R}{r}\right) r\, dr
+    = 1 - \int_{\mathbb{T}} u(R e^{i\theta})^\alpha\, dm(\theta) < 1,
+  \end{equation}
+  and consequently
+  \begin{equation}
+  \label{eq:ghs-alpha-global}
+    \int_0^1 \left(\int_{\mathbb{T}} \frac{|F'(r e^{i\theta})|^2}{u(r e^{i\theta})^{2 - \alpha}}\, dm(\theta)\right)
+    \ln\!\left(\frac{1}{r}\right) r\, dr
+    \le \frac{1}{\alpha(1 - \alpha)}.
+  \end{equation}
+  \item[\textup{(ii)}] At the endpoint $\alpha = 1$,
+  \begin{equation}
+  \label{eq:ghs-log}
+    \int_0^R \left(\int_{\mathbb{T}} \frac{|F'(r e^{i\theta})|^2}{u(r e^{i\theta})}\, dm(\theta)\right)
+    \ln\!\left(\frac{R}{r}\right) r\, dr
+    = \int_{\mathbb{T}} u(R e^{i\theta})\ln u(R e^{i\theta})\, dm(\theta).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $g \in C^2(\mathbb{D})$ and define the circle mean $M_g(r) := \int_{\mathbb{T}} g(r e^{i\theta})\, dm(\theta)$ for $r \in [0, 1)$.
+Writing the Laplacian in polar coordinates,
+\[
+  \Delta g = \frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial g}{\partial r}\right) + \frac{1}{r^2}\frac{\partial^2 g}{\partial\theta^2},
+\]
+and integrating over $\theta \in [0, 2\pi)$ against $dm(\theta) = d\theta/(2\pi)$, the periodic $\theta$-derivative vanishes and we obtain $(r M_g'(r))' = r\int_{\mathbb{T}} (\Delta g)(r e^{i\theta})\, dm(\theta)$ for every $r \in (0, 1)$.
+Integrating by parts against $\ln(R/r)$ on $[\varepsilon, R]$ ($0 < \varepsilon < R < 1$) gives
+\[
+  \int_\varepsilon^R \left(\int_{\mathbb{T}} (\Delta g)(r e^{i\theta})\, dm(\theta)\right) \ln\!\left(\frac{R}{r}\right) r\, dr
+  = -\varepsilon M_g'(\varepsilon)\ln\!\left(\frac{R}{\varepsilon}\right) + M_g(R) - M_g(\varepsilon).
+\]
+Since $g \in C^2(\mathbb{D})$, $\Delta g$ is bounded on $\overline{B(0, R)}$, $M_g'$ is bounded on $[0, R]$, and $r\ln(R/r) \in L^1(0, R)$, so letting $\varepsilon \to 0^+$ sends $\varepsilon M_g'(\varepsilon)\ln(R/\varepsilon) \to 0$ and $M_g(\varepsilon) \to g(0)$, yielding
+\begin{equation}
+\label{eq:green-general}
+  \int_0^R \left(\int_{\mathbb{T}} (\Delta g)(r e^{i\theta})\, dm(\theta)\right) \ln\!\left(\frac{R}{r}\right) r\, dr
+  = M_g(R) - g(0).
+\end{equation}
+
+Now $u = \operatorname{Re} F > 0$ is harmonic ($\Delta u = 0$), and the Cauchy--Riemann equations give $|\nabla u|^2 = u_x^2 + u_y^2 = |F'|^2$.
+Hence, for any $\varphi \in C^2((0, \infty))$, the chain rule gives $\Delta(\varphi(u)) = \varphi''(u)|\nabla u|^2 + \varphi'(u)\Delta u = \varphi''(u)|F'|^2$.
+Taking $\varphi(t) = -t^\alpha$ ($\alpha \in (0, 1)$) gives $\Delta(-u^\alpha) = \alpha(1 - \alpha)|F'|^2 / u^{2-\alpha}$ and $g(0) = -u(0)^\alpha = -1$, so~\eqref{eq:green-general} yields~\eqref{eq:ghs-alpha}; since $u > 0$, the right-hand side is strictly less than $1$, and letting $R \uparrow 1^-$ via the monotone convergence theorem gives~\eqref{eq:ghs-alpha-global}.
+Taking $\varphi(t) = t\ln t$ gives $\Delta(u\ln u) = |F'|^2 / u$ and $g(0) = 1\cdot\ln 1 = 0$, so~\eqref{eq:green-general} yields~\eqref{eq:ghs-log}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bloch-l4}]
+Let $F(z) = \sum_{n=0}^{\infty} a_n z^n$ be holomorphic on $\mathbb{D}$ with $\operatorname{Re} F > 0$ on $\mathbb{D}$ and finite Bloch seminorm $M_{\mathcal{B}} := \|F\|_{\mathcal{B}} = \sup_{z \in \mathbb{D}} (1 - |z|^2)|F'(z)| < \infty$.
+If $M_{\mathcal{B}} = 0$, then $F$ is constant and $a_n = 0$ for all $n \ge 1$, so all three inequalities hold trivially.
+Assume henceforth that $M_{\mathcal{B}} > 0$.
+Replacing $F$ by $(F - i\operatorname{Im} F(0))/\operatorname{Re} F(0)$ rescales $a_n$ ($n \ge 1$) and $M_{\mathcal{B}}$ by $(\operatorname{Re} F(0))^{-1}$ while preserving all three asserted inequalities; we may therefore assume without loss of generality that $F(0) = 1$ (so $u(0) = 1$).
+For $r \in (0, 1)$, write $u_r(\theta) := u(r e^{i\theta})$ and $F'_r(\theta) := F'(r e^{i\theta}) = \sum_{n=1}^{\infty} n a_n r^{n-1} e^{i(n-1)\theta}$.
+
+\medskip
+\noindent\textbf{Parts \textup{(i)} and \textup{(ii)} ($q > 3$, including $q = 4$).}
+Fix $q > 3$ and set $\alpha := \frac{2}{q - 1} \in (0, 1)$ and $p := \frac{q}{q - 1} \in (1, \frac{3}{2})$, so that $p$ and $q$ are conjugate exponents with $q/p = q - 1$.
+For each $r \in (0, 1)$, the Hausdorff--Young inequality on $\mathbb{T}$ applied to $F'_r$ gives
+\[
+  \sum_{n=1}^{\infty} n^q |a_n|^q r^{q(n-1)}
+  \le \left(\int_{\mathbb{T}} |F'_r(\theta)|^p\, dm(\theta)\right)^{q - 1}.
+\]
+Factor the integrand as
+\[
+  |F'_r|^p
+  = |F'_r|^{\frac{q - 2}{q - 1}}
+    \left(\frac{|F'_r|^2}{u_r^{2 - \alpha}}\right)^{\frac{1}{q - 1}}
+    u_r^{\frac{2 - \alpha}{q - 1}}.
+\]
+Pulling out the Bloch bound $|F'_r| \le M_{\mathcal{B}}/(1 - r^2)$ and applying H\"older's inequality with conjugate exponents $q - 1$ and $(q - 1)/(q - 2)$, we note that $\frac{2 - \alpha}{q - 2} = \frac{2 - 2/(q-1)}{q-2} = \frac{2}{q-1} = \alpha$, and obtain
+\[
+  \int_{\mathbb{T}} |F'_r|^p\, dm
+  \le \left(\frac{M_{\mathcal{B}}}{1 - r^2}\right)^{\frac{q - 2}{q - 1}}
+      \left(\int_{\mathbb{T}} \frac{|F'_r|^2}{u_r^{2 - \alpha}}\, dm\right)^{\frac{1}{q - 1}}
+      \left(\int_{\mathbb{T}} u_r^\alpha\, dm\right)^{\frac{q - 2}{q - 1}}.
+\]
+Since $u_r > 0$ is harmonic with $\int_{\mathbb{T}} u_r\, dm = u(0) = 1$ and $\alpha \in (0, 1)$, Jensen's inequality gives $\int_{\mathbb{T}} u_r^\alpha\, dm \le 1$.
+Raising both sides to the $(q - 1)$-th power yields
+\begin{equation}
+\label{eq:circle-q-bound}
+  \sum_{n=1}^{\infty} n^q |a_n|^q r^{q(n-1)}
+  \le \left(\frac{M_{\mathcal{B}}}{1 - r^2}\right)^{q - 2}
+      \int_{\mathbb{T}} \frac{|F'_r|^2}{u_r^{2 - \alpha}}\, dm.
+\end{equation}
+Multiplying~\eqref{eq:circle-q-bound} by $(1 - r^2)^{q - 2}\ln(1/r)\, r\, dr$, integrating over $r \in (0, 1)$ by Tonelli's theorem, and applying~\eqref{eq:ghs-alpha-global} with $\frac{1}{\alpha(1 - \alpha)} = \frac{(q - 1)^2}{2(q - 3)}$ gives
+\begin{equation}
+\label{eq:radial-q-sum}
+  \sum_{n=1}^{\infty} |a_n|^q I_{n, q} \le \frac{(q - 1)^2}{2(q - 3)}\, M_{\mathcal{B}}^{q - 2},
+\end{equation}
+where, upon substituting $t = r^2$ ($r\, dr = \frac{1}{2}\, dt$ and $\ln(1/r) = \frac{1}{2}\ln(1/t)$),
+\[
+  I_{n, q}
+  := n^q \int_0^1 r^{q(n-1)} (1 - r^2)^{q - 2} \ln\!\left(\frac{1}{r}\right) r\, dr
+  = \frac{n^q}{4} \int_0^1 t^{\frac{q(n-1)}{2}} (1 - t)^{q - 2} \ln\!\left(\frac{1}{t}\right) dt.
+\]
+
+At $q = 4$, using the elementary integral $\int_0^1 t^m \ln(1/t)\, dt = (m + 1)^{-2}$ ($m > -1$) on $t^{2n-2}(1 - t)^2 = t^{2n-2} - 2 t^{2n-1} + t^{2n}$, we evaluate $I_{n, 4}$ explicitly for every $n \ge 1$:
+\[
+  I_{n, 4}
+  = \frac{n^4}{4}\!\left(\frac{1}{(2n - 1)^2} - \frac{2}{(2n)^2} + \frac{1}{(2n + 1)^2}\right)
+  = \frac{n^2(12 n^2 - 1)}{8(4n^2 - 1)^2}
+  = \frac{3}{32} + \frac{20 n^2 - 3}{32(4n^2 - 1)^2}
+  > \frac{3}{32}.
+\]
+Substituting $I_{n, 4} > \frac{3}{32}$ into~\eqref{eq:radial-q-sum} at $q = 4$ (where $\frac{(q-1)^2}{2(q-3)} = \frac{9}{2}$) yields
+\[
+  \sum_{n=1}^{\infty} |a_n|^4 \le \frac{32}{3}\cdot\frac{9}{2}\, M_{\mathcal{B}}^2 = 48\, M_{\mathcal{B}}^2,
+\]
+proving Part~\textup{(i)}.
+
+For general $q > 3$, we show that $I_{n, q} > \frac{1}{4(2\sqrt{e})^q}$ for every $n \ge 1$.
+For $n \ge 2$, restrict the integral to $[1 - \frac{1}{n}, 1 - \frac{1}{2n}]$ (of length $\frac{1}{2n}$), where $\ln(1/t) \ge 1 - t \ge \frac{1}{2n}$ and
+\[
+  t^{\frac{q(n-1)}{2}}
+  \ge \left(1 - \frac{1}{n}\right)^{\frac{q(n-1)}{2}}
+  = \left(1 + \frac{1}{n - 1}\right)^{-\frac{q(n-1)}{2}}
+  > e^{-q/2}.
+\]
+Hence
+\[
+  I_{n, q}
+  > \frac{n^q}{4}\cdot\frac{1}{2n}\cdot e^{-q/2}\cdot (2n)^{-(q-1)}
+  = \frac{1}{4(2\sqrt{e})^q}.
+\]
+For $n = 1$, using $\ln(1/t) \ge 1 - t$ on $(0, 1)$ gives
+\[
+  I_{1, q}
+  \ge \frac{1}{4}\int_0^1 (1 - t)^{q - 1}\, dt
+  = \frac{1}{4q}
+  > \frac{1}{4(2\sqrt{e})^q},
+\]
+since $(2\sqrt{e})^q > e^q > q$ for all $q > 0$.
+Inserting $I_{n, q} > \frac{1}{4(2\sqrt{e})^q}$ into~\eqref{eq:radial-q-sum} yields
+\[
+  \sum_{n=1}^{\infty} |a_n|^q \le \frac{2(q - 1)^2}{q - 3}\,(2\sqrt{e})^q\, M_{\mathcal{B}}^{q - 2},
+\]
+which proves Part~\textup{(ii)}.
+
+\medskip
+\noindent\textbf{Part \textup{(iii)} (Critical endpoint $q = 3$).}
+Integrating $|F'(t e^{i\theta})| \le \frac{M_{\mathcal{B}}}{1 - t^2}$ radially from $0$ to $R \in (0, 1)$ gives
+\[
+  u(R e^{i\theta})
+  \le |F(R e^{i\theta})|
+  \le 1 + M_{\mathcal{B}}\int_0^R \frac{dt}{1 - t^2}
+  = 1 + \frac{M_{\mathcal{B}}}{2}\ln\!\left(\frac{1 + R}{1 - R}\right).
+\]
+Define
+\[
+  \widetilde{L}(R) := 1 + \ln\!\left(1 + \frac{M_{\mathcal{B}}}{2}\ln\!\left(\frac{1 + R}{1 - R}\right)\right)
+  \qquad (0 \le R < 1),
+\]
+which is continuously differentiable and strictly increasing from $\widetilde{L}(0) = 1$ to $\lim_{R \to 1^-} \widetilde{L}(R) = +\infty$.
+Since $u_R > 0$ and $\int_{\mathbb{T}} u_R\, dm = 1$, Lemma~\ref{lem:green-hardy-stein}\textup{(ii)} yields
+\[
+  J(R)
+  := \int_0^R \left(\int_{\mathbb{T}} \frac{|F'_r|^2}{u_r}\, dm\right)\ln\!\left(\frac{R}{r}\right) r\, dr
+  = \int_{\mathbb{T}} u_R\ln u_R\, dm
+  \le \ln\!\left(1 + \frac{M_{\mathcal{B}}}{2}\ln\!\left(\frac{1 + R}{1 - R}\right)\right)
+  < \widetilde{L}(R).
+\]
+Fix $\varepsilon > 0$ and set $\phi(R) := \widetilde{L}(R)^{-(1 + \varepsilon)}$, so $-\phi'(R) = (1 + \varepsilon)\widetilde{L}(R)^{-(2 + \varepsilon)}\widetilde{L}'(R) > 0$.
+Integrating $(-\phi'(R)) J(R)$ over $R \in (0, 1)$ gives
+\[
+  \int_0^1 \big(-\phi'(R)\big) J(R)\, dR
+  < \int_0^1 (1 + \varepsilon)\widetilde{L}(R)^{-(1 + \varepsilon)}\widetilde{L}'(R)\, dR
+  = (1 + \varepsilon)\int_1^\infty y^{-(1 + \varepsilon)}\, dy
+  = \frac{1 + \varepsilon}{\varepsilon}.
+\]
+Applying Tonelli's theorem to the left-hand side and restricting the inner $R$-integral from $[r, 1)$ to $[\sqrt{r}, 1)$, where $\ln(R/r) \ge \ln(\sqrt{r}/r) = \frac{1}{2}\ln(1/r)$ and $\int_{\sqrt{r}}^1 (-\phi'(R))\, dR = \phi(\sqrt{r}) = \widetilde{L}(\sqrt{r})^{-(1+\varepsilon)}$, we deduce
+\begin{equation}
+\label{eq:weighted-log-energy}
+  \int_0^1 \left(\int_{\mathbb{T}} \frac{|F'_r|^2}{u_r}\, dm\right)
+  \frac{\ln(1/r)}{\widetilde{L}(\sqrt{r})^{1 + \varepsilon}}\, r\, dr
+  < \frac{2(1 + \varepsilon)}{\varepsilon}.
+\end{equation}
+
+On each circle $|z| = r$, applying Hausdorff--Young at $(p, q) = (\frac{3}{2}, 3)$, pulling out $(M_{\mathcal{B}}/(1 - r^2))^{1/2}$ from $|F'_r|^{3/2} = |F'_r|^{1/2} (|F'_r|/\sqrt{u_r})\sqrt{u_r}$, and applying Cauchy--Schwarz against $\sqrt{u_r}$ (using $\int_{\mathbb{T}} u_r\, dm = 1$) gives
+\[
+  \sum_{n=1}^{\infty} n^3 |a_n|^3 r^{3(n-1)}
+  \le \left(\int_{\mathbb{T}} |F'_r|^{3/2}\, dm\right)^2
+  \le \frac{M_{\mathcal{B}}}{1 - r^2}\int_{\mathbb{T}} \frac{|F'_r|^2}{u_r}\, dm.
+\]
+Multiplying by $\frac{(1 - r^2)\ln(1/r)\, r}{\widetilde{L}(\sqrt{r})^{1 + \varepsilon}}$, integrating over $r \in (0, 1)$, and substituting~\eqref{eq:weighted-log-energy} yields
+\begin{equation}
+\label{eq:q3-weight-sum}
+  \sum_{n=1}^{\infty} |a_n|^3 W_n < \frac{2(1 + \varepsilon)}{\varepsilon}\, M_{\mathcal{B}},
+  \qquad
+  W_n := \frac{n^3}{4}\int_0^1 t^{\frac{3(n-1)}{2}} (1 - t)\frac{\ln(1/t)}{\widetilde{L}(t^{1/4})^{1 + \varepsilon}}\, dt,
+\end{equation}
+where we again substituted $t = r^2$ (so $\sqrt{r} = t^{1/4}$).
+For every $t \in [0, 1 - \frac{1}{2n}]$ ($n \ge 1$), the factorization $1 - t = (1 - t^{1/4})(1 + t^{1/4})(1 + t^{1/2}) < 4(1 - t^{1/4})$ implies $1 - t^{1/4} > \frac{1 - t}{4} \ge \frac{1}{8n}$, whence
+\[
+  \frac{1 + t^{1/4}}{1 - t^{1/4}} < \frac{2}{1/(8n)} = 16 n,
+\]
+and therefore $\widetilde{L}(t^{1/4}) < 1 + \ln\!\big(1 + \frac{M_{\mathcal{B}}}{2}\ln(16 n)\big) =: D_n$ throughout $[0, 1 - \frac{1}{2n}]$.
+For $n \ge 2$, restricting the integral defining $W_n$ to $[1 - \frac{1}{n}, 1 - \frac{1}{2n}]$ and using $\ln(1/t) \ge 1 - t \ge \frac{1}{2n}$ and $t^{\frac{3(n-1)}{2}} > e^{-3/2}$ gives
+\[
+  W_n > \frac{n^3}{4}\cdot\frac{1}{2n}\cdot e^{-3/2}\cdot \left(\frac{1}{2n}\right)^2\cdot D_n^{-(1 + \varepsilon)}
+      = \frac{e^{-3/2}}{32\, D_n^{1 + \varepsilon}}.
+\]
+For $n = 1$, restricting to $[0, \frac{1}{2}]$ and using $\ln(1/t) \ge 1 - t$ gives
+\[
+  W_1 > \frac{1}{4\, D_1^{1 + \varepsilon}}\int_0^{1/2} (1 - t)^2\, dt
+      = \frac{7}{96\, D_1^{1 + \varepsilon}}
+      > \frac{e^{-3/2}}{32\, D_1^{1 + \varepsilon}}.
+\]
+Substituting $W_n > \frac{e^{-3/2}}{32\, D_n^{1 + \varepsilon}}$ into~\eqref{eq:q3-weight-sum} yields
+\[
+  \sum_{n=1}^{\infty} \frac{|a_n|^3}{\Big(1 + \ln\!\big(1 + \frac{M_{\mathcal{B}}}{2}\ln(16 n)\big)\Big)^{1 + \varepsilon}}
+  \le \frac{64\, e^{3/2}(1 + \varepsilon)}{\varepsilon}\, M_{\mathcal{B}},
+\]
+completing the proof of Theorem~\ref{thm:bloch-l4}.
+\end{proof}
+
+\begin{remark}
+\label{rem:hy-barrier}
+Qualitatively, $(a_n) \in \ell^q$ for $q > 3$ can also be deduced by combining Smirnov's theorem ($F \in H^{p_0}(\mathbb{D})$ for all $p_0 < 1$ whenever $\operatorname{Re} F > 0$~\cite{Duren1970}) with Hardy--Littlewood/Littlewood--Paley derivative bounds, Bloch interpolation, and Hausdorff--Young; working directly with the real-part Green--Hardy--Stein identity (Lemma~\ref{lem:green-hardy-stein}) avoids harmonic conjugates and $\sec(\pi p_0/2)$ blow-up factors, yields the explicit constant $48$ at $q = 4$, and reaches the critical $q = 3$ endpoint.
+In~\eqref{eq:circle-q-bound}, the exponent $q = 3$ is the exact threshold accessible via the Hausdorff--Young inequality on radial derivatives $F'_r$: as shown in \ifshortpaper the expanded version~\cite[Theorem~7.2]{GoelExpanded}\else Theorem~\ref{thm:hy-barrier-lacunary}\fi, the weighted $L^p$-integral $\int_0^1 \|F'_r\|_{L^p(\mathbb{T})}^q (1 - r)^{q - 1}\, dr$ ($p = q/(q - 1)$) diverges on Kahane's singular Zygmund measure~\cite{Kahane1969} for every $q \in [2, 3]$.
+In \ifshortpaper the expanded version~\cite[Theorems~8.1 and~9.1(b)]{GoelExpanded}\else Theorems~\ref{thm:subcubic-52} and~\ref{thm:pillar2-exact-4mp}\textup{(b)}\fi, we bypass Hausdorff--Young completely via Bohr-set projections and weighted Rudin--Chang estimates to prove that $\sum_{n=1}^{\infty} |a_n|^q < \infty$ for all $q > \frac{5}{2}$ on $\mathbb{T}$, and the analogous $\hat{\mu} \in \ell^q(\mathbb{Z}^D)$ bound on $\mathbb{T}^D$ for every $D \ge 1$.
+\end{remark}
+
+
+\section{Sharp critical exponent \texorpdfstring{$q = 2$}{q = 2} and exact block-decay dichotomy}\label{sec:weak-l2}
+
+We now prove Theorem~\ref{thm:main-dichotomy}. Throughout this section, let $\mu$ be any positive Borel probability measure on $\mathbb{T} = \mathbb{R}/2\pi\mathbb{Z}$ (not necessarily even, with arbitrary complex Fourier--Stieltjes coefficients $\hat\mu(n) = \int_{\mathbb{T}} e^{-in\theta}\,d\mu(\theta)$ satisfying $\hat\mu(0) = 1$ and $\hat\mu(-n) = \overline{\hat\mu(n)}$). For each integer $k \ge 0$, write $B_k := [2^k, 2^{k+1}) \cap \mathbb{Z}$, and set
+\[
+s_k := \sum_{n \in B_k} |\hat\mu(n)|, \qquad
+\tilde s_k := \max(s_{k-1}, s_k, s_{k+1}) \quad (s_{-1} := 0), \qquad
+E_k := \sum_{n \in B_k} |\hat\mu(n)|^2.
+\]
+When $\hat\mu(n) \ge 0$ for all $n \in \mathbb{Z}$, Lemma~\ref{lem:dyadic} shows that $M := \sup_{k \ge 0} s_k < \infty$ holds if and only if $\mu \in \Lambda_*$, and $\lim_{k \to \infty} s_k = 0$ holds if and only if $\mu \in \lambda_*$.
+
+\subsection{The local-collar weak-\texorpdfstring{$\ell^2$}{l2} inequality and its consequences}
+
+The core engine is an elementary Riesz-product test on a single residue class of dyadic blocks modulo~$4$. Its key feature is that all frequencies exceeding threshold $\delta$ inside a block are tested simultaneously with one block-independent weight $\alpha = \delta/(8w)$, while modulo-$4$ spacing isolates every cross-term inside a disjoint three-block collar (Figure~\ref{fig:mod4-collars}).
+
+\begin{proposition}[Local-collar weak-$\ell^2$ inequality]\label{prop:weak-l2}
+Let $\mu$ be a positive Borel probability measure on $\mathbb{T}$, let $I \subset \mathbb{Z}_{\ge 0}$ be any (finite or infinite) set of block indices, and suppose $\tilde s_k \le w$ for all $k \in I$, where $w > 0$. Then for every $\delta > 0$,
+\begin{equation}\label{eq:weak-l2}
+N_I(\delta) \;:=\; \#\Bigl\{n \in \bigcup_{k \in I} B_k : |\hat\mu(n)| \ge \delta\Bigr\}
+\;\le\; \frac{56\,w}{\delta^2},
+\end{equation}
+with strict inequality when $I$ is finite.
+\end{proposition}
+
+\begin{proof}
+Fix a residue class $a \in \{0,1,2,3\}$ and a finite subset
+\[
+A \subset \{k \in I : k \equiv a \pmod{4},\; F_k \neq \emptyset\},
+\qquad
+F_k := \{n \in B_k : |\hat\mu(n)| \ge \delta\}.
+\]
+Put $N_k := |F_k| \ge 1$ for $k \in A$. If $A = \emptyset$, then $\sum_{k \in A} N_k = 0 < 14w/\delta^2$ trivially; assume $A \neq \emptyset$. For every $k \in A$, we have $N_k\delta \le \sum_{n \in F_k} |\hat\mu(n)| \le s_k \le w$, so setting $\alpha := \delta/(8w) > 0$ gives
+\[
+\alpha N_k \;\le\; \frac{1}{8} \qquad (\forall\, k \in A).
+\]
+For each $n \in F_k$, write $\hat\mu(n) = |\hat\mu(n)| e^{i\phi_n}$ with $\phi_n \in \mathbb{R}$, and define the real trigonometric polynomial
+\[
+v_k(\theta) \;:=\; \sum_{n \in F_k} \cos(n\theta + \phi_n)
+\;=\; \frac{1}{2}\sum_{n \in F_k} \bigl(e^{i\phi_n} e^{in\theta} + e^{-i\phi_n} e^{-in\theta}\bigr).
+\]
+Then $|v_k(\theta)| \le N_k$ everywhere on $\mathbb{T}$, $\|\widehat{\alpha v_k}\|_{\ell^1(\mathbb{Z})} = \alpha N_k \le 1/8$, and $\sup_{m \in \mathbb{Z}} |\widehat{\alpha v_k}(m)| = \alpha/2$. Since $\hat\mu(-n) = \overline{\hat\mu(n)} = |\hat\mu(n)| e^{-i\phi_n}$, integrating $v_k$ against $\mu$ gives
+\[
+\int_{\mathbb{T}} v_k(\theta)\,d\mu(\theta)
+\;=\; \frac{1}{2}\sum_{n \in F_k} \bigl(e^{i\phi_n}\hat\mu(-n) + e^{-i\phi_n}\hat\mu(n)\bigr)
+\;=\; \sum_{n \in F_k} |\hat\mu(n)|
+\;\ge\; \delta N_k.
+\]
+
+Consider the strictly positive trigonometric polynomial
+\[
+R(\theta) \;:=\; \prod_{k \in A} \bigl(1 - \alpha v_k(\theta)\bigr)
+\;\ge\; \Bigl(\frac{7}{8}\Bigr)^{|A|} \;>\; 0 \qquad (\theta \in \mathbb{T}).
+\]
+For any subset $A' \subset A$ and integer $r \ge 1$, put
+\[
+W_r^{(A')}(\theta) \;:=\; \sum_{\substack{S \subset A' \\ |S| = r}} \prod_{k \in S} \bigl(\alpha v_k(\theta)\bigr)
+\]
+(interpreted as $0$ if $r > |A'|$), and write $W_r := W_r^{(A)}$, so that $R = 1 - W_1 + \sum_{r=2}^{|A|} (-1)^r W_r$.
+
+For each $k \ge 0$, define the symmetric local collar $C_k := \pm(B_{k-1} \cup B_k \cup B_{k+1})$, with $B_{-1} := \emptyset$ (so $0 \notin C_k$). Take any nonempty subset $S \subset A'$ with top index $k := \max(S)$. Any frequency $m$ in the Fourier support of $\prod_{j \in S} v_j$ has the form
+\[
+m \;=\; \varepsilon_k n_k + \sum_{j \in S \setminus \{k\}} \varepsilon_j n_j,
+\qquad \varepsilon_j \in \{-1, +1\},\quad n_j \in F_j \subset B_j.
+\]
+If $S = \{k\}$, then $|m| = n_k \in B_k \subset C_k$. If $|S| \ge 2$, then $k \ge 4$ and every $j \in S \setminus \{k\}$ satisfies $j \le k - 4q$ for distinct integers $q \ge 1$; since $n_j < 2^{j+1}$, the lower-block sum satisfies
+\[
+\Bigl|\sum_{j \in S \setminus \{k\}} \varepsilon_j n_j\Bigr|
+\;<\; \sum_{q=1}^{\infty} 2^{k - 4q + 1}
+\;=\; \frac{2}{15}\,2^k.
+\]
+Because $2^k \le n_k < 2^{k+1}$, we obtain
+\[
+2^{k-1} \;<\; \frac{13}{15}\,2^k \;<\; |m| \;<\; \frac{32}{15}\,2^k \;<\; 2^{k+2},
+\]
+so $m \in C_k$ in all cases. Moreover, any two distinct indices $k_1 < k_2$ in $A$ satisfy $k_2 \ge k_1 + 4$, hence $k_2 - 1 \ge k_1 + 3 > k_1 + 1$, so the collars $\{C_k : k \in A\}$ are pairwise disjoint (separated by at least one empty buffer block; Figure~\ref{fig:mod4-collars}). Consequently $\operatorname{supp}(\widehat{W_r^{(A')}}) \subset \bigsqcup_{k \in A'} C_k$ for every $A' \subset A$ and $r \ge 1$.
+
+We now prove by induction on $r \ge 1$ that, for every $A' \subset A$,
+\begin{equation}\label{eq:collar-ind}
+\sup_{m \in \mathbb{Z}} \bigl|\widehat{W_r^{(A')}}(m)\bigr| \;\le\; \frac{\alpha}{2}\,8^{-(r-1)},
+\end{equation}
+and that for $r \ge 2$, every $k \in A'$, and every $m \in C_k$,
+\begin{equation}\label{eq:collar-local}
+\bigl|\widehat{W_r^{(A')}}(m)\bigr| \;\le\; \frac{\alpha^2}{2}\,N_k\,8^{-(r-2)}.
+\end{equation}
+For $r = 1$, $W_1^{(A')} = \sum_{k \in A'} \alpha v_k$ has pairwise disjoint supports $\pm F_k \subset C_k$, so $|\widehat{W_1^{(A')}}(m)| \le \alpha/2$, proving~\eqref{eq:collar-ind}. For $r \ge 2$, fix $A' \subset A$ and any $m \in C_k$ with $k \in A'$. By collar disjointness, only subsets $S \subset A'$ of size $r$ with $\max(S) = k$ can contribute to the $m$-th Fourier coefficient of $W_r^{(A')}$. Writing $A'_k := \{j \in A' : j < k\}$, those terms equal $(\alpha v_k) \cdot W_{r-1}^{(A'_k)}$, so the induction hypothesis gives
+\[
+\bigl|\widehat{W_r^{(A')}}(m)\bigr|
+\;=\; \bigl|\bigl(\widehat{\alpha v_k} * \widehat{W_{r-1}^{(A'_k)}}\bigr)(m)\bigr|
+\;\le\; \|\widehat{\alpha v_k}\|_{\ell^1(\mathbb{Z})} \sup_{x \in \mathbb{Z}} \bigl|\widehat{W_{r-1}^{(A'_k)}}(x)\bigr|
+\;\le\; (\alpha N_k)\cdot\frac{\alpha}{2}\,8^{-(r-2)}.
+\]
+This establishes~\eqref{eq:collar-local}, and since $\alpha N_k \le 1/8$, it also yields~\eqref{eq:collar-ind}, completing the induction.
+
+For each $k \in A$, symmetry $|\hat\mu(-m)| = |\hat\mu(m)|$ gives
+\[
+\sum_{m \in C_k} |\hat\mu(-m)| \;=\; 2(s_{k-1} + s_k + s_{k+1}) \;\le\; 6\tilde s_k \;\le\; 6w.
+\]
+Integrating $R > 0$ against the probability measure $\mu$, noting that
+\[
+\Bigl|\int_{\mathbb{T}} W_r\,d\mu\Bigr|
+\;=\; \Bigl|\sum_{m \in \mathbb{Z}} \widehat{W_r}(m)\,\hat\mu(-m)\Bigr|
+\;\le\; \sum_{k \in A}\sum_{m \in C_k} |\widehat{W_r}(m)|\,|\hat\mu(-m)|,
+\]
+and applying~\eqref{eq:collar-local} together with $\sum_{r=2}^{\infty} 8^{-(r-2)} = 8/7$, we deduce
+\[
+0 \;<\; \int_{\mathbb{T}} R\,d\mu
+\;\le\; 1 - \alpha\delta\sum_{k \in A} N_k + \frac{8}{7}\sum_{k \in A}\Bigl(\frac{\alpha^2}{2}\,N_k\Bigr)(6w)
+\;=\; 1 - \Bigl(\frac{1}{8} - \frac{3}{56}\Bigr)\frac{\delta^2}{w}\sum_{k \in A} N_k
+\;=\; 1 - \frac{\delta^2}{14w}\sum_{k \in A} N_k.
+\]
+Hence $\sum_{k \in A} N_k < 14w/\delta^2$. When $I$ is finite, taking $A = \{k \in I : k \equiv a \pmod{4},\; F_k \neq \emptyset\}$ and summing over $a \in \{0,1,2,3\}$ yields $N_I(\delta) < 56w/\delta^2$. For infinite $I$, taking the supremum over all finite subsets $I' \subset I$ gives $N_I(\delta) \le 56w/\delta^2$.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  active/.style={draw=accentBlue!90!black, fill=accentBlue!45, line width=0.8pt},
+  collar/.style={draw=accentBlue!70!black, fill=accentBlue!14, line width=0.55pt},
+  buffer/.style={draw=black!45, fill=black!7, line width=0.45pt, pattern=north east lines, pattern color=black!18}
+]
+
+\def\bw{0.84}
+\def\yM{1.45}
+\def\hM{0.82}
+
+\filldraw[fill=failsK!85, draw=black, line width=0.6pt] (-0.38, {\yM+0.5*\hM}) circle (2.3pt);
+\node[font=\scriptsize, anchor=north] at (-0.38, {\yM-0.08}) {$0$};
+\draw[black!45, dotted, thick] (-0.28, {\yM+0.5*\hM}) -- (0.00, {\yM+0.5*\hM});
+
+\foreach \k/\tp in {
+  0/0,
+  1/1, 2/2, 3/1,
+  4/0,
+  5/1, 6/2, 7/1,
+  8/0,
+  9/1, 10/2, 11/1,
+  12/0
+}{
+  \ifnum\tp=2
+    \filldraw[active] (\k*\bw, \yM) rectangle ({(\k+1)*\bw}, {\yM+\hM});
+  \else\ifnum\tp=1
+    \filldraw[collar] (\k*\bw, \yM) rectangle ({(\k+1)*\bw}, {\yM+\hM});
+  \else
+    \filldraw[buffer] (\k*\bw, \yM) rectangle ({(\k+1)*\bw}, {\yM+\hM});
+  \fi\fi
+  \node[font=\scriptsize, anchor=north] at ({(\k+0.5)*\bw}, {\yM-0.08}) {$B_{\k}$};
+}
+
+\foreach \k in {2, 6, 10}{
+  \fill[accentAmber!85, draw=accentAmber!60!black, line width=0.5pt]
+    ({(\k - 0.21)*\bw}, {\yM + 0.34*\hM}) rectangle ({(\k + 1.09)*\bw}, {\yM + 0.66*\hM});
+  \draw[decorate, decoration={brace, amplitude=4.5pt}, accentBlue!85!black, line width=0.75pt]
+    ({(\k - 1)*\bw + 0.03}, {\yM + \hM + 0.08}) -- ({(\k + 2)*\bw - 0.03}, {\yM + \hM + 0.08})
+    node[midway, above=5pt, font=\scriptsize\bfseries, text=accentBlue!85!black]
+    {$C_{\k}^+ = B_{\the\numexpr\k-1\relax}\!\cup B_{\k}\!\cup B_{\the\numexpr\k+1\relax}$};
+}
+
+\node[font=\scriptsize, anchor=north east, fill=white, inner sep=1.5pt, text=accentAmber!70!black] (band10)
+  at ({13.0*\bw}, {\yM - 0.88}) {interaction band $\bigl(\frac{13}{15}2^k,\,\frac{32}{15}2^k\bigr) \subset C_k^+$};
+\draw[->, thin, accentAmber!70!black] ({10.98*\bw}, {\yM - 0.88}) -- ({10.98*\bw}, {\yM + 0.31*\hM});
+
+\node[font=\scriptsize, anchor=north, text=black!75] (buf4) at ({3.9*\bw}, {\yM - 0.62})
+  {empty buffer blocks ($B_0, B_4, B_8, B_{12}$)};
+\draw[->, thin, black!60] ([xshift=0.35cm]buf4.north) -- ({4.5*\bw}, {\yM - 0.42});
+\draw[->, thin, black!60] ([xshift=2.25cm]buf4.north) -- ({8.35*\bw}, {\yM - 0.42});
+
+\node[font=\scriptsize, anchor=north, text=failsK!85!black] (orig) at (-0.38, {\yM - 0.62}) {$0 \notin C_k$};
+\draw[->, thin, failsK!85!black] (orig.north) -- (-0.38, {\yM - 0.40});
+
+\begin{scope}[shift={(-0.42, 3.28)}]
+  \filldraw[active] (0.00, -0.10) rectangle (0.32, 0.12);
+  \node[anchor=west, font=\scriptsize] at (0.38, 0.01) {Active $B_k$ ($k\equiv 2\text{ mod }4$)};
+
+  \filldraw[collar] (4.35, -0.10) rectangle (4.67, 0.12);
+  \node[anchor=west, font=\scriptsize] at (4.73, 0.01) {Collar $B_{k\pm 1}$};
+
+  \fill[accentAmber!85, draw=accentAmber!60!black, line width=0.5pt] (7.20, -0.07) rectangle (7.52, 0.09);
+  \node[anchor=west, font=\scriptsize] at (7.58, 0.01) {Support of $\widehat{W_r}$ ($\max S = k$)};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Modulo-$4$ local-collar disjointness in Proposition~\ref{prop:weak-l2} (shown for the residue class $k \equiv 2 \pmod{4}$ on the positive $\log_2$-frequency axis; the negative axis is symmetric). Combining a top frequency $n_k \in B_k$ ($k \in A$) with arbitrary lower-block frequencies $n_j \in B_j$ ($j \in A$, $j \le k-4$) shifts $|m|$ by strictly less than $\frac{2}{15}2^k$, confining every product term with $\max S = k$ to $(\frac{13}{15}2^k, \frac{32}{15}2^k) \subset C_k^+ = B_{k-1} \cup B_k \cup B_{k+1}$ (amber bar). Empty hatched buffer blocks ($B_0, B_4, B_8, B_{12}$) separate consecutive collars and keep $0 \notin C_k$, yielding the per-collar induction $|\widehat{W_r}(m)| \le \frac{\alpha^2}{2} N_k 8^{-(r-2)}$ ($r \ge 2$).}
+\label{fig:mod4-collars}
+\end{figure}
+
+From Proposition~\ref{prop:weak-l2} we immediately obtain the global $\ell^q$ ($q > 2$) and log-weighted $\ell^2$ bounds, the single-log level-set energy bound, the finite-$N$ ceiling $O_M(\ln\ln(4N))$, and the convergence half of the exact monotone block criterion. Write $\ln_+(x) := \max(0, \ln x)$ for $x > 0$ and $\ln_+(0) := 0$.
+
+\begin{corollary}[Global $\ell^q$ for $q > 2$ and log-weighted $\ell^2$]\label{cor:lq-above-2}
+Let $\mu$ be a positive Borel probability measure on $\mathbb{T}$ with $M := \sup_{k \ge 0} s_k < \infty$. Then for every $q > 2$ and every $\varepsilon > 0$,
+\begin{align}
+\sum_{n=1}^{\infty} |\hat\mu(n)|^q
+&\;\le\; \frac{56\,q}{q - 2}\,M\,\bigl(\min(1, M)\bigr)^{q-2}, \label{eq:lq-bound} \\
+\sum_{\substack{n \ge 1 \\ \hat\mu(n) \neq 0}} \frac{|\hat\mu(n)|^2}{\bigl(1 + \ln(1/|\hat\mu(n)|)\bigr)^{1+\varepsilon}}
+&\;\le\; \frac{56(3 + \varepsilon)}{\varepsilon}\,M. \label{eq:log-l2-bound}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+If $M = 0$, then $\hat\mu(n) = 0$ for all $n \ge 1$ and both bounds are trivial. Assume $M > 0$, and apply Proposition~\ref{prop:weak-l2} with $I = \mathbb{Z}_{\ge 0}$ and $w = M$ to get $N(\delta) := \#\{n \ge 1 : |\hat\mu(n)| \ge \delta\} \le 56M/\delta^2$ for all $\delta > 0$. Since $|\hat\mu(n)| \le \hat\mu(0) = 1$ and $|\hat\mu(n)| \le s_{\lfloor \log_2 n \rfloor} \le M$, every $n \ge 1$ satisfies $|\hat\mu(n)| \le u := \min(1, M)$. By Tonelli's theorem,
+\[
+\sum_{n=1}^{\infty} |\hat\mu(n)|^q
+\;=\; q\int_0^{u} \delta^{q-1} N(\delta)\,d\delta
+\;\le\; 56\,q\,M \int_0^{u} \delta^{q-3}\,d\delta
+\;=\; \frac{56\,q}{q-2}\,M\,u^{q-2},
+\]
+proving~\eqref{eq:lq-bound}. For~\eqref{eq:log-l2-bound}, set $\phi(0) := 0$ and $\phi(t) := t^2 / (1 + \ln(1/t))^{1+\varepsilon}$ on $(0,1]$. Then $\phi$ is continuous on $[0,1]$ and satisfies on $(0,1)$
+\[
+0 \;<\; \phi'(t)
+\;=\; \frac{2t}{(1 + \ln(1/t))^{1+\varepsilon}} + \frac{(1+\varepsilon)t}{(1 + \ln(1/t))^{2+\varepsilon}}
+\;\le\; \frac{(3+\varepsilon)t}{(1 + \ln(1/t))^{1+\varepsilon}}.
+\]
+Writing $\phi(x) = \int_0^x \phi'(\delta)\,d\delta$, Tonelli's theorem and the substitution $y = \ln(1/\delta)$ give
+\[
+\sum_{\substack{n \ge 1 \\ \hat\mu(n) \neq 0}} \phi(|\hat\mu(n)|)
+\;=\; \int_0^1 \phi'(\delta) N(\delta)\,d\delta
+\;\le\; 56(3+\varepsilon)M \int_0^{\infty} \frac{dy}{(1+y)^{1+\varepsilon}}
+\;=\; \frac{56(3+\varepsilon)}{\varepsilon}\,M. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Single-log level-set energy bound]\label{lem:level-set-energy}
+For every finite block set $I \subset \mathbb{Z}_{\ge 0}$ with $\tilde s_k \le w$ for all $k \in I$ ($w > 0$),
+\begin{equation}\label{eq:level-set}
+\sum_{k \in I} E_k \;\le\; 57\,w \;+\; 112\,w\,\ln_+(w|I|).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $w|I| \le 1$, then $E_k \le s_k^2 \le w^2$ for each $k \in I$, so $\sum_{k \in I} E_k \le w^2|I| \le w \le 57w$. Suppose now that $w|I| > 1$, and set $\tau := 1/|I| \in (0, w)$. Coefficients with $|\hat\mu(n)| \le \tau$ contribute at most $\tau \sum_{k \in I} s_k \le \tau w |I| = w$. For the remaining coefficients, note that $|\hat\mu(n)| \le s_k \le w$ for $n \in B_k$, and every $x \in [0, w]$ obeys the identity
+\[
+x^2\,\mathbf{1}_{x > \tau} \;=\; \tau^2\,\mathbf{1}_{x > \tau} + 2\int_{\tau}^{w} \delta\,\mathbf{1}_{x \ge \delta}\,d\delta.
+\]
+Summing over $n \in \bigcup_{k \in I} B_k$ and applying Tonelli's theorem together with Proposition~\ref{prop:weak-l2} yields
+\[
+\sum_{k \in I}\sum_{\substack{n \in B_k \\ |\hat\mu(n)| > \tau}} |\hat\mu(n)|^2
+\;\le\; \tau^2 N_I(\tau) + 2\int_{\tau}^{w} \delta\,N_I(\delta)\,d\delta
+\;\le\; 56\,w + 112\,w\ln\!\Bigl(\frac{w}{\tau}\Bigr)
+\;=\; 56\,w + 112\,w\ln(w|I|).
+\]
+Adding the two pieces establishes~\eqref{eq:level-set}.
+\end{proof}
+
+\begin{proposition}[Double-logarithmic finite-$N$ ceiling and $\sum s_m^*/m$ criterion]\label{prop:loglog-and-rearrangement}
+Let $\mu$ be a positive Borel probability measure on $\mathbb{T}$.
+\begin{enumerate}
+\item[(a)] If $M := \sup_{k \ge 0} s_k < \infty$, then for every integer $N \ge 1$,
+\begin{equation}\label{eq:loglog-ceiling}
+\sum_{n=1}^{N} |\hat\mu(n)|^2 \;\le\; 57\,M + 112\,M\,\ln_+\!\bigl(M\log_2(2N)\bigr).
+\end{equation}
+If moreover $\lim_{k \to \infty} s_k = 0$, then $\sum_{n=1}^{N} |\hat\mu(n)|^2 = o(\ln\ln(4N))$ as $N \to \infty$.
+\item[(b)] If $\lim_{k \to \infty} s_k = 0$ and $(s_m^*)_{m \ge 1}$ denotes the non-increasing rearrangement of $(s_k)_{k \ge 0}$, then
+\begin{equation}\label{eq:rearrangement-bound}
+\sum_{k :\, \tilde s_k \le 1} E_k \;\le\; 361 + 448\sum_{m=1}^{\infty} \frac{s_m^*}{m}
+\end{equation}
+(with strict inequality whenever the right-hand side is finite). In particular, $\sum_{m=1}^{\infty} s_m^*/m < \infty$ implies $\hat\mu \in \ell^2(\mathbb{Z})$; consequently, $\sum_{k=0}^{\infty} s_k^p < \infty$ implies $\hat\mu \in \ell^2(\mathbb{Z})$ for every finite $p \in (0, \infty)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part (a).} For $M = 0$ the claim is trivial. For $M > 0$ and $N \ge 1$, set $K := \lfloor \log_2 N \rfloor$ and $I := \{0, 1, \dots, K\}$. Then $\{1, \dots, N\} \subset \bigcup_{k=0}^{K} B_k$, $|I| = K + 1 \le \log_2(2N)$, and $\tilde s_k \le M$ on $I$, so Lemma~\ref{lem:level-set-energy} gives~\eqref{eq:loglog-ceiling}. If $s_k \to 0$, fix any integer $K_0 \ge 1$ and put $\eta_{K_0} := \sup_{k \ge K_0 - 1} s_k$. If $\eta_{K_0} = 0$, the partial sums are bounded; if $\eta_{K_0} > 0$, applying Lemma~\ref{lem:level-set-energy} to $I_{K_0} := \{K_0, \dots, \lfloor \log_2 N \rfloor\}$ with $w = \eta_{K_0}$ for $N \ge 2^{K_0}$ yields
+\[
+\sum_{n=1}^{N} |\hat\mu(n)|^2 \;\le\; \sum_{n=1}^{2^{K_0}-1} |\hat\mu(n)|^2 + 57\,\eta_{K_0} + 112\,\eta_{K_0}\,\ln_+\!\bigl(\eta_{K_0}\log_2(2N)\bigr).
+\]
+Dividing by $\ln\ln(4N)$ (since $\ln\log_2(2N)/\ln\ln(4N) \to 1$) and letting $N \to \infty$ gives
+\[
+\limsup_{N \to \infty} \frac{\sum_{n=1}^{N} |\hat\mu(n)|^2}{\ln\ln(4N)} \;\le\; 112\,\eta_{K_0},
+\]
+and letting $K_0 \to \infty$ completes~(a).
+
+\emph{Part (b).} Assume $\lim_{k \to \infty} s_k = 0$. For each integer $j \ge 0$, set $L_j := \{k \ge 0 : 2^{-(j+1)} < \tilde s_k \le 2^{-j}\}$. Because $s_k \to 0$, each $L_j$ is finite, and $\{k \ge 0 : \tilde s_k > 1\}$ is finite as well. Since $\tilde s_k = 0$ forces $E_k = 0$, summing Lemma~\ref{lem:level-set-energy} over $I = L_j$ with $w = 2^{-j}$ ($j \ge 0$) gives
+\[
+\sum_{k :\, \tilde s_k \le 1} E_k
+\;=\; \sum_{j=0}^{\infty} \sum_{k \in L_j} E_k
+\;\le\; \sum_{j=0}^{\infty} 57\cdot 2^{-j} + 112\sum_{j=0}^{\infty} 2^{-j}\ln_+(2^{-j}|L_j|)
+\;=\; 114 + 112\sum_{j=0}^{\infty} 2^{-j}\ln_+(2^{-j}|L_j|).
+\]
+Put $m_j := \#\{m \ge 1 : s_m^* > 2^{-(j+1)}\} = \#\{r \ge 0 : s_r > 2^{-(j+1)}\} < \infty$. If $k \in L_j$, then $\max(s_{k-1}, s_k, s_{k+1}) > 2^{-(j+1)}$, so at least one index $r \in \{k-1, k, k+1\}$ satisfies $s_r > 2^{-(j+1)}$; hence $|L_j| \le 3m_j$. When $m_j = 0$, $\ln_+(2^{-j}|L_j|) = 0$; when $m_j \ge 1$, $2^{-j}|L_j| \le 3m_j$ implies
+\[
+\ln_+(2^{-j}|L_j|) \;\le\; \ln(3m_j) \;=\; \ln 3 + \ln m_j \;\le\; \ln 3 + \sum_{r=1}^{m_j} \frac{1}{r}.
+\]
+Because $(s_m^*)$ is non-increasing, $r \le m_j$ holds if and only if $s_r^* > 2^{-(j+1)}$, i.e., $2^{-j} < 2s_r^*$. Whenever $s_r^* > 0$, letting $j_0 \ge 0$ be the least integer with $2^{-j_0} < 2s_r^*$ gives $\sum_{j \ge 0 :\, 2^{-j} < 2s_r^*} 2^{-j} = 2\cdot 2^{-j_0} < 4s_r^*$ (and the sum is $0 = 4s_r^*$ when $s_r^* = 0$). By Tonelli's theorem,
+\[
+\sum_{j=0}^{\infty} 2^{-j}\ln_+(2^{-j}|L_j|)
+\;\le\; \sum_{j=0}^{\infty} 2^{-j}\ln 3 + \sum_{r=1}^{\infty} \frac{1}{r}\sum_{\substack{j \ge 0 \\ 2^{-j} < 2s_r^*}} 2^{-j}
+\;\le\; 2\ln 3 + 4\sum_{r=1}^{\infty} \frac{s_r^*}{r}.
+\]
+Since $114 + 224\ln 3 < 360.09 < 361$,~\eqref{eq:rearrangement-bound} follows in $[0, +\infty]$, with strict inequality whenever $\sum_{m=1}^{\infty} s_m^*/m < \infty$. Because $\{k \ge 0 : \tilde s_k > 1\}$ is finite, $\sum_{m=1}^{\infty} s_m^*/m < \infty$ implies $\sum_{k=0}^\infty E_k < \infty$. Finally, if $\sum_{k=0}^\infty s_k^p = D^p < \infty$ for some $p \in (0, \infty)$, then $s_k \to 0$ and $m(s_m^*)^p \le D^p$ for all $m \ge 1$, so $\sum_{m=1}^\infty s_m^*/m \le D\sum_{m=1}^\infty m^{-1-1/p} < \infty$, giving $\hat\mu \in \ell^2(\mathbb{Z})$.
+\end{proof}
+
+\subsection{The matching converse: exact necessary and sufficient block criterion}
+
+We now show that the convergence condition $\sum_{k=0}^\infty b(k)/(k+1) < \infty$ is not only sufficient, but literally necessary across every bounded non-increasing block envelope $b(k)$, with no regularity or slow-variation assumption and no rescaling of $b$.
+
+\begin{proposition}[Sharp monotone-envelope converse]\label{prop:monotone-converse}
+Let $(b(k))_{k \ge 0}$ be a bounded non-increasing sequence of non-negative real numbers satisfying
+\[
+\sum_{k=0}^{\infty} \frac{b(k)}{k+1} \;=\; +\infty.
+\]
+Then there exists an even, positive, purely singular, atomless Borel probability measure $\mu$ on $\mathbb{T}$ such that $\hat\mu(n) \ge 0$ for all $n \in \mathbb{Z}$, $\sum_{n=1}^{\infty} \hat\mu(n)^2 = +\infty$, and
+\begin{equation}\label{eq:exact-envelope}
+s_k(\mu) \;:=\; \sum_{n \in B_k} \hat\mu(n) \;\le\; b(k) \qquad \text{for every } k \ge 0.
+\end{equation}
+In particular, $\mu \in \Lambda_*$, and if $\lim_{k \to \infty} b(k) = 0$ then $\mu \in \lambda_*$.
+\end{proposition}
+
+\begin{proof}
+Observe first that $b(k) > 0$ for every $k \ge 0$ (otherwise monotonicity would force $b(k) = 0$ eventually, contradicting divergence of $\sum b(k)/(k+1)$), and $b(0) = \sup_{k \ge 0} b(k) > 0$.
+
+Fix any integer offset $\ell \ge 0$, and set $u_j := b(\ell + 4j) > 0$ and $U_j := \sum_{i=1}^{j} u_i > 0$ for $j \ge 1$ (with $U_0 := 0$). By monotonicity of $b$, for each $j \ge 1$ and $r \in \{0,1,2,3\}$ we have $b(\ell + 4j + r) \le u_j$ and $\ell + 4j + r + 1 \ge 4j$, whence
+\[
+\sum_{j=1}^{\infty} \frac{u_j}{j}
+\;=\; \sum_{j=1}^{\infty} 4\cdot\frac{u_j}{4j}
+\;\ge\; \sum_{j=1}^{\infty}\sum_{r=0}^{3} \frac{b(\ell + 4j + r)}{\ell + 4j + r + 1}
+\;=\; \sum_{k = \ell + 4}^{\infty} \frac{b(k)}{k+1}
+\;=\; +\infty.
+\]
+Next, for every integer $i \ge 1$, telescoping gives $\sum_{j=i}^{\infty} j^{-2} \le 2/i$ (for $i = 1$: $1 + \sum_{j=2}^\infty (\frac{1}{j-1} - \frac{1}{j}) = 2$; for $i \ge 2$: $\sum_{j=i}^\infty j^{-2} \le \sum_{j=i}^\infty (\frac{1}{j-1} - \frac{1}{j}) = \frac{1}{i-1} \le \frac{2}{i}$). Hence for every integer $R \ge 1$, reversing the order of summation yields
+\[
+\sum_{j=1}^{R} \frac{U_j}{j^2}
+\;=\; \sum_{i=1}^{R} u_i \sum_{j=i}^{R} \frac{1}{j^2}
+\;\le\; 2\sum_{i=1}^{R} \frac{u_i}{i}.
+\]
+Applying Cauchy--Schwarz,
+\[
+\Bigl(\sum_{j=1}^{R} \frac{u_j}{j}\Bigr)^2
+\;=\; \Bigl(\sum_{j=1}^{R} \frac{u_j}{\sqrt{U_j}}\cdot\frac{\sqrt{U_j}}{j}\Bigr)^2
+\;\le\; \Bigl(\sum_{j=1}^{R} \frac{u_j^2}{U_j}\Bigr)\Bigl(\sum_{j=1}^{R} \frac{U_j}{j^2}\Bigr)
+\;\le\; 2\Bigl(\sum_{j=1}^{R} \frac{u_j^2}{U_j}\Bigr)\Bigl(\sum_{j=1}^{R} \frac{u_j}{j}\Bigr).
+\]
+Dividing by $\sum_{j=1}^R u_j/j > 0$ gives $\sum_{j=1}^R u_j^2/U_j \ge \frac{1}{2}\sum_{j=1}^R u_j/j$, and therefore
+\begin{equation}\label{eq:weighted-harmonic-div}
+\sum_{j=1}^{\infty} \frac{u_j^2}{U_j} \;=\; +\infty.
+\end{equation}
+
+We now construct the dilated product $P_t = P_{t-1} X_t$ inductively just as in Section~\ref{sec:counterexample}, starting from $P_0 \equiv 1$ ($D_0 := \deg(P_0) = 0$). Given $P_{t-1}$ (even, non-negative, $\widehat{P_{t-1}} \ge 0$, $\int_{\mathbb{T}} P_{t-1}\,dm = 1$, degree $D_{t-1}$), choose a power of two $L_t = 2^{\ell_t} > 8(D_{t-1} + 1)$. With offset $\ell = \ell_t$, define $u_j := b(\ell_t + 4j)$ and $U_j := \sum_{i=1}^j u_i$. By~\eqref{eq:weighted-harmonic-div}, we may pick a finite integer $R_t$ such that
+\[
+H_t \;:=\; \sum_{j=1}^{R_t} \frac{u_j^2}{U_j} \;\ge\; \max\bigl(4\,b(0),\; 2\,P_{t-1}(0)\bigr)
+\]
+(necessarily $R_t \ge 2$, since the $j = 1$ term equals $u_1 \le b(0) < 4b(0)$). Put $a_j := u_j / \sqrt{U_j H_t} > 0$ for $1 \le j \le R_t$, and form the weighted lacunary analytic square
+\[
+Q^{(t)}(\theta) \;:=\; \Bigl|\sum_{j=1}^{R_t} a_j e^{i 16^j \theta}\Bigr|^2
+\;=\; 1 + 2\sum_{1 \le i < j \le R_t} a_i a_j \cos\bigl((16^j - 16^i)\theta\bigr),
+\]
+setting $X_t(\theta) := Q^{(t)}(L_t\theta)$ and $P_t(\theta) := P_{t-1}(\theta) X_t(\theta)$.
+
+Check the moment and block-mass bounds at stage~$t$. First, $\sum_{j=1}^{R_t} a_j^2 = 1$, and because $U_j \ge u_j$, every $a_j^2 = u_j^2/(U_j H_t) \le u_j/H_t \le b(0)/(4b(0)) = 1/4$. Therefore, exactly as in Step~1 of Section~\ref{sec:counterexample} (using pairwise distinctness of $16^j - 16^i$ and zero base-$16$ carries for triple sums),
+\[
+\int_{\mathbb{T}} Q^{(t)}\,dm = 1, \qquad
+\int_{\mathbb{T}} \bigl(Q^{(t)}\bigr)^2 dm = 2 - \sum_{j=1}^{R_t} a_j^4 \ge \frac{7}{4}, \qquad
+\int_{\mathbb{T}} \bigl(Q^{(t)}\bigr)^3 dm \le 6.
+\]
+Second, since $L_t > 8(D_{t-1} + 1)$, the frequencies of $P_{t-1}$ in $[-D_{t-1}, D_{t-1}]$ remain unchanged, no negative frequency of $X_t$ reaches a positive frequency of $P_t$, and for each $j \in \{2, \dots, R_t\}$ all new positive frequencies $L_t(16^j - 16^i) + h$ ($1 \le i < j$, $|h| \le D_{t-1}$) lie strictly inside the single fresh dyadic block $B_{\ell_t + 4j - 1}$, strictly above $\deg(P_{t-1})$. Moreover, for every $i \ge 1$,
+\[
+\frac{u_i}{\sqrt{U_i}} \;=\; \frac{U_i - U_{i-1}}{\sqrt{U_i}}
+\;=\; \frac{\sqrt{U_i} + \sqrt{U_{i-1}}}{\sqrt{U_i}}\bigl(\sqrt{U_i} - \sqrt{U_{i-1}}\bigr)
+\;\le\; 2\bigl(\sqrt{U_i} - \sqrt{U_{i-1}}\bigr),
+\]
+so telescoping yields $\sum_{i=1}^{j-1} u_i/\sqrt{U_i} \le 2\sqrt{U_{j-1}} < 2\sqrt{U_j}$. Hence the total mass of $P_t$ in block $B_{\ell_t + 4j - 1}$ satisfies
+\begin{align*}
+s_{\ell_t + 4j - 1}(P_t)
+&\;=\; P_{t-1}(0)\,a_j\sum_{i=1}^{j-1} a_i
+\;<\; P_{t-1}(0)\,\frac{u_j}{\sqrt{U_j H_t}}\cdot\frac{2\sqrt{U_j}}{\sqrt{H_t}} \\
+&\;=\; \frac{2\,P_{t-1}(0)}{H_t}\,u_j
+\;\le\; u_j
+\;=\; b(\ell_t + 4j)
+\;\le\; b(\ell_t + 4j - 1),
+\end{align*}
+using $H_t \ge 2P_{t-1}(0)$ and monotonicity of $b$. All other dyadic blocks either keep their value from $P_{t-1}$ or remain empty ($0 \le b(k)$), so $s_k(P_t) \le b(k)$ for every $k \ge 0$ and every $t \ge 1$.
+
+Because the moment bounds $\int Q^{(t)}\,dm = 1$, $\int (Q^{(t)})^2\,dm \ge 7/4$, and $\int (Q^{(t)})^3\,dm \le 6$ match those of Section~\ref{sec:counterexample} verbatim, Steps~3--4 of Section~\ref{sec:counterexample} apply without change: $P_t\,dm \stackrel{*}{\rightharpoonup} \mu$ for an even, positive, purely singular Borel probability measure $\mu$ on $\mathbb{T}$ with $\hat\mu(n) \ge 0$ for all $n \in \mathbb{Z}$, $\sum_{n=1}^\infty \hat\mu(n)^2 = +\infty$, and $s_k(\mu) \le b(k)$ for every $k \ge 0$. Since $s_k(\mu) \le b(0)$ for all $k$, we have $\sum_{n=1}^N \hat\mu(n)^2 \le b(0)^2(\log_2 N + 1) = o(N)$, so $\mu$ is atomless by Wiener's lemma and $\mu \in \Lambda_*$ (and $\mu \in \lambda_*$ whenever $b(k) \to 0$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-dichotomy}]
+Parts~(i), (ii), and~(iii) of Theorem~\ref{thm:main-dichotomy} are given directly by Proposition~\ref{prop:weak-l2}, Corollary~\ref{cor:lq-above-2}, and Proposition~\ref{prop:loglog-and-rearrangement}. For the equivalence in Part~(iv), let $(b(k))_{k \ge 0}$ be any bounded non-increasing non-negative sequence. If $\sum_{k=0}^\infty b(k)/(k+1) < \infty$, then monotonicity forces $b(k) \to 0$ (since $b(2k)\sum_{j=k+1}^{2k} (j+1)^{-1} \ge \frac{1}{3}b(2k)$ for $k \ge 1$). For any positive probability measure $\mu$ with $s_k(\mu) \le b(k)$ for all $k \ge 0$, we therefore have $s_k(\mu) \to 0$, and for every $m \ge 1$ and $t > b(m-1)$ the set $\{k \ge 0 : s_k(\mu) > t\}$ is contained in $\{0, \dots, m-2\}$ (of size at most $m-1$), forcing $s_m^* \le b(m-1)$. Hence $\sum_{m=1}^\infty s_m^*/m \le \sum_{k=0}^\infty b(k)/(k+1) < \infty$, and Proposition~\ref{prop:loglog-and-rearrangement}(b) yields $\hat\mu \in \ell^2(\mathbb{Z})$. Conversely, if $\sum_{k=0}^\infty b(k)/(k+1) = +\infty$, Proposition~\ref{prop:monotone-converse} produces a purely singular probability measure $\mu$ with $\hat\mu \ge 0$, $s_k(\mu) \le b(k)$ for all $k \ge 0$, and $\hat\mu \notin \ell^2(\mathbb{Z})$.
+\end{proof}
+
+Figure~\ref{fig:dichotomy} summarizes both the exact monotone block-decay threshold of Theorem~\ref{thm:main-dichotomy}\,(iv) and the compression of partial $\ell^2$ growth from $O(\ln N)$ for general Bloch functions~\cite{Pommerenke1970,ACP1974} and $\Theta(\sqrt{\ln N})$ for Kahane's positive singular $\Lambda_*$ measure with sign-changing coefficients~\cite{Kahane1969} (proved in \ifshortpaper\cite[Theorem~7.1]{GoelExpanded}\else Theorem~\ref{thm:mixed-lbeta-l2}\fi) down to $O_M(\ln\ln(4N))$ whenever $\sup_{k \ge 0} s_k \le M$---in particular, for every $\mu \in \Lambda_*$ with $\hat\mu \ge 0$.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+
+\def\yD{3.55}
+\def\hD{1.38}
+\def\xMid{5.60}
+\def\xMax{11.20}
+
+\node[anchor=west, font=\small\bfseries] at (-0.15, {\yD+\hD+0.92})
+  {(a) Sharp monotone block-decay dichotomy (Theorem~\ref{thm:main-dichotomy}\,(iv))};
+
+\fill[failsK!20] (0.00, \yD) rectangle (\xMid, {\yD+\hD});
+\fill[holdsK!20] (\xMid, \yD) rectangle (\xMax, {\yD+\hD});
+\draw[black!75, line width=0.65pt] (0.00, \yD) rectangle (\xMax, {\yD+\hD});
+
+\draw[black, line width=1.7pt] (\xMid, {\yD-0.14}) -- (\xMid, {\yD+\hD+0.18});
+
+\node[font=\scriptsize\bfseries, fill=white, draw=black!75, rounded corners=1.5pt, inner sep=2.5pt]
+  at (\xMid, {\yD+\hD+0.42}) {Exact threshold (no gap)};
+
+\node[font=\scriptsize\bfseries, text=failsK!85!black, align=center] at (2.80, {\yD+0.52*\hD})
+  {$\sum_{k=0}^\infty \dfrac{b(k)}{k+1} = +\infty$\\[5pt]
+   \normalfont\scriptsize Singular $\mu \in \Lambda_*$, $\hat\mu \ge 0$, $\hat\mu \notin \ell^2$ exists};
+
+\node[font=\scriptsize\bfseries, text=holdsK!80!black, align=center] at (8.40, {\yD+0.52*\hD})
+  {$\sum_{k=0}^\infty \dfrac{b(k)}{k+1} < \infty$\\[5pt]
+   \normalfont\scriptsize Every $\mu \ge 0$ with $s_k \le b(k)$ obeys $\hat\mu \in \ell^2$};
+
+\foreach \xpos/\lbl/\col in {
+  0.70/{$O(1)$\\($\Lambda_*$)}/failsK!85!black,
+  2.22/{$(\ln k)^{-1}$\\($\lambda_*$)}/failsK!85!black,
+  4.18/{$(\ln k\ln\ln k)^{-1}$\\($\beta=1$)}/failsK!85!black,
+  6.85/{$(\ln k(\ln\ln k)^{1+\varepsilon})^{-1}$\\($\beta=1+\varepsilon$)}/holdsK!80!black,
+  8.95/{$k^{-\alpha}$\\(power decay)}/holdsK!80!black,
+  10.85/{$2^{-k}$\\(exp.\ in $k$)}/holdsK!80!black%
+}{
+  \draw[draw=\col, line width=0.9pt] (\xpos, {\yD}) -- (\xpos, {\yD-0.14});
+  \node[anchor=north, align=center, font=\scriptsize, text=\col] at (\xpos, {\yD-0.16}) {\lbl};
+}
+
+\draw[->, black!60, line width=0.65pt] (0.15, {\yD-1.26}) -- (11.05, {\yD-1.26})
+  node[midway, fill=white, inner sep=2.5pt, font=\scriptsize, text=black!75]
+  {faster decay of monotone dyadic block bound $b(k)$};
+
+\node[anchor=west, font=\small\bfseries] at (-0.15, 1.80)
+  {(b) Growth of partial squared sums $\sum_{n=1}^N |\hat\mu(n)|^2$ across Bloch classes (schematic)};
+
+\begin{axis}[
+  at={(0.55cm, -3.25cm)}, anchor=south west,
+  scale only axis, width=9.65cm, height=4.35cm,
+  xmin=0, xmax=10.2, ymin=0, ymax=11.0,
+  xtick={1, 3.6, 6.6, 9.5},
+  xticklabels={$10^2$, $10^6$, $10^{12}$, $10^{20}$},
+  ytick=\empty,
+  xlabel={truncation degree $N$ (logarithmic scale)},
+  ylabel={$\sum_{n=1}^N |\hat\mu(n)|^2$},
+  xlabel style={font=\scriptsize},
+  ylabel style={font=\scriptsize, yshift=-2pt},
+  tick label style={font=\scriptsize},
+  axis lines=left,
+  clip=false,
+]
+  \addplot[domain=0.15:5.7, samples=40, thick, dashed, black!75] {1.18*x + 4.10};
+  \node[anchor=south east, font=\scriptsize, text=black!85, fill=white, inner sep=1pt]
+    at (axis cs:9.65, 10.72) {General Bloch $\mathcal{B}$ (lacunary): $O(\ln N)$};
+
+  \addplot[domain=0.15:9.7, samples=60, thick, dashdotted, accentAmber!85!black] {2.28*sqrt(x) + 0.50};
+  \node[anchor=south east, align=right, font=\scriptsize, text=accentAmber!75!black, fill=white, inner sep=1pt]
+    at (axis cs:9.85, 7.68) {Kahane~\cite{Kahane1969} (\ifshortpaper companion~\cite[Thm.~7.1]{GoelExpanded}\else Thm.~\ref{thm:mixed-lbeta-l2}\fi)\\[-1pt]$\operatorname{Re} F > 0$, sign-changing $\hat\mu$: $\Theta(\sqrt{\ln N})$};
+
+  \addplot[name path=loglog, domain=0.15:9.7, samples=80, very thick, accentBlue!90!black] {1.22*ln(1.85*x + 2.2) + 0.45};
+  \addplot[name path=base, draw=none, domain=0.15:9.7, samples=2] {0};
+  \addplot[accentBlue!12] fill between[of=loglog and base];
+  \node[anchor=south east, font=\scriptsize\bfseries, text=accentBlue!85!black, fill=white, inner sep=1pt]
+    at (axis cs:9.82, 4.24) {Thm.~\ref{thm:main-dichotomy}\,(iii) ($\sup s_k\!\le\!M$): $O_M(\ln\ln(4N))$};
+
+  \addplot[domain=0.15:9.7, samples=80, thick, failsK!85!black] {0.58*ln(1.85*x + 2.2) + 0.35};
+  \node[anchor=south east, font=\scriptsize, text=failsK!85!black, fill=accentBlue!12, inner sep=1pt]
+    at (axis cs:9.7, 2.22) {Theorem~\ref{thm:main-counterexample} ($\mu \in \lambda_*$, $\hat\mu \ge 0$): diverges ($\to\infty$)};
+
+  \addplot[domain=0.15:9.7, samples=40, thick, dotted, holdsK!85!black] {0.42*(1 - exp(-0.65*x)) + 0.12};
+  \node[anchor=south east, font=\scriptsize, text=holdsK!80!black, fill=accentBlue!12, inner sep=0.5pt]
+    at (axis cs:9.7, 0.58) {$\sum b(k)/(k+1) < \infty$: bounded ($\hat\mu \in \ell^2$)};
+
+  \draw[<->, thin, accentBlue!85!black] (axis cs:9.92, 7.54) -- (axis cs:9.92, 4.18);
+  \node[anchor=west, align=left, font=\scriptsize, text=accentBlue!85!black, inner sep=1.5pt]
+    at (axis cs:10.04, 5.86) {exp.\\[-1pt]drop};
+\end{axis}
+
+\end{tikzpicture}
+\caption{Sharp quantitative boundaries of Theorem~\ref{thm:main-dichotomy}. \textbf{(a)}~Across all bounded non-increasing dyadic block envelopes $b(k)$, the condition $\sum_{k=0}^\infty b(k)/(k+1) < \infty$ is an exact if-and-only-if dichotomy separating forced $\ell^2$ convergence (green, right, including every $\ell^p$ block class $p < \infty$ and every iterated-log profile $b(k) = (\ln k\,(\ln\ln k)^\beta)^{-1}$ with $\beta > 1$) from purely singular non-$\ell^2$ counterexamples (red, left, reaching $\beta = 1$). \textbf{(b)}~Schematic comparison of partial $\ell^2$ growth $\sum_{n=1}^N |\hat\mu(n)|^2$ (or $\frac{1}{4}\sum_{n=1}^N |a_n|^2$ for general Bloch functions): partial squared sums grow up to $O(\ln N)$ for general Bloch functions~\cite{Pommerenke1970,ACP1974} and as $\Theta(\sqrt{\ln N})$ for Kahane's positive singular $\Lambda_*$ measure with sign-changing coefficients~\cite{Kahane1969} (proved in \ifshortpaper the companion~\cite[Theorem~7.1]{GoelExpanded}\else Theorem~\ref{thm:mixed-lbeta-l2}\fi), whereas $\sup_{k \ge 0} s_k \le M$ (in particular, $\mu \in \Lambda_*$ with $\hat\mu \ge 0$) compresses the upper envelope to $O_M(\ln\ln(4N))$ (blue shaded corridor), inside which Theorem~\ref{thm:main-counterexample}'s counterexample still diverges slowly.}
+\label{fig:dichotomy}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+
+The results proved here settle both halves of Holland's Problem~5.69 (1984) and Holland's Problem~8.13 (1977)~\cite{ABB77,BBH84,HL19}, separating the non-negative $\ell^2$ question from the general $\ell^4$ question that Holland linked via convolution squares. Requiring all Fourier--Stieltjes coefficients of a Zygmund probability measure to be non-negative does not force $\hat{\mu} \in \ell^2(\Z)$ and does not preclude pure singularity (Theorem~\ref{thm:main-counterexample}), nor even absolute continuity outside $L^2(\T)$ (Proposition~\ref{prop:ac-square}). At the same time, positivity of $\operatorname{Re} F$ in the Bloch space is far stronger than general Bloch regularity: whereas lacunary Bloch series $\sum z^{2^k}$ have Taylor coefficients outside $\ell^q$ for every finite $q$, every Bloch--Herglotz function satisfies $\sum_{n=1}^\infty |a_n|^4 \le 48\,\|F\|_{\B}^2\,(\operatorname{Re} F(0))^2$ with $(a_n) \in \ell^q$ for all $q > 3$ (Theorem~\ref{thm:bloch-l4}). For non-negative coefficients, the summability threshold lowers to the exact boundary $q = 2$ with the sharp dyadic-envelope criterion $\sum b(k)/(k+1) < \infty$ (Theorem~\ref{thm:main-dichotomy}).
+
+These resolutions also sharpen the frontier of what remains unknown in the area.
+
+\emph{The optimal $\ell^q$ exponent for general Bloch--Herglotz functions.} Theorem~\ref{thm:bloch-l4} establishes $(a_n) \in \ell^q$ for all $q > 3$ (leaving unweighted $(2, 3]$ open in the present paper), and the companion expanded version~\cite[Theorem~8.1]{GoelExpanded} bypasses the $q = 3$ Hausdorff--Young barrier~\cite[Theorem~7.2]{GoelExpanded} for arbitrary complex coefficients to reach every $q > 5/2$ (while proving the exact critical exponent $q_c = 2$ for every balanced stopped-martingale measure, including Kahane's~\cite{Kahane1969}, in~\cite[Theorem~8.2]{GoelExpanded}). Whether every Bloch function with positive real part has $(a_n) \in \ell^q$ for all $q > 2$ remains open across $(2, 3]$ here (and across the narrow strip $q \in (2, 5/2]$ jointly with~\cite{GoelExpanded}).
+
+\emph{Compact Lebesgue-null support for positive measures.} Corollary~\ref{cor:strict-pos} localizes our purely singular little-Zygmund probability measure to any interval $[-\delta, \delta]$ with strictly positive Fourier--Stieltjes coefficients, while the companion expanded version constructs a \emph{signed} measure in $\Lambda_*$ with $\hat{\mu} \ge 0$ supported on a compact Lebesgue-null set $K_\infty$~\cite[Theorem~6.1]{GoelExpanded} and proves that no nonzero real distribution with $\hat{\mu} \ge 0$ can live on Kahane's classic set $E_\infty^{\mathrm{Kah}}$, and none with bounded dyadic sums on a related $4$-adic Cantor set~\cite[Theorem~6.2]{GoelExpanded}. (Recent constructions of signed singular measures with $\hat{\mu}(n) \to 0$ taking prescribed non-negative Fourier--Stieltjes values~\cite{Ohrysko2026} impose neither measure positivity nor the Zygmund condition $\Lambda_*$.) Does there exist a \emph{positive} probability measure $\mu \in \Lambda_*$ with $\hat{\mu} \ge 0$ whose topological support has Lebesgue measure zero?
+
+\emph{Exact finite-degree growth for $a_n \ge 0$.} Theorem~\ref{thm:main-dichotomy}(iii) caps $\sum_{n=1}^N \hat{\mu}(n)^2$ by $O_M(\ln\ln(4N))$, whereas the iterated-product construction in~\cite[Proposition~6.6]{GoelExpanded} achieves $\Omega(3^{\log^* N})$ (where $\log^* N$ denotes the iterated logarithm) and~\cite[Theorem~10.3]{GoelExpanded} proves that $3$ is the exact asymptotic base for separated analytic-square products. Determining the true extremal rate of growth of $\sup \sum_{n=1}^N \hat{P}(n)^2$ over all mean-$1$, degree-$N$ non-negative trigonometric polynomials $P$ with $\hat{P} \ge 0$ and dyadic block sums $s_k(P) \le 1$ invites further investigation.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\begin{thebibliography}{99}
+\ifshortpaper\setlength{\itemsep}{0.5pt plus 0.5pt}\setlength{\parskip}{0pt}\fi
+
+\bibitem{ABB77}
+J.~M. Anderson, K.~F. Barth, and D.~A. Brannan,
+\emph{Research problems in complex analysis},
+Bull.\ London Math.\ Soc.\ \textbf{9} (1977), no.~2, 129--162.
+
+\bibitem{ACP1974}
+J.~M. Anderson, J.~Clunie, and Ch.~Pommerenke,
+\emph{On Bloch functions and normal functions},
+J.~Reine Angew.\ Math.\ \textbf{270} (1974), 12--37.
+
+\bibitem{BBH84}
+K.~F. Barth, D.~A. Brannan, and W.~K. Hayman,
+\emph{Research problems in complex analysis},
+Bull.\ London Math.\ Soc.\ \textbf{16} (1984), no.~5, 490--517.
+
+\bibitem{BH1989}
+D.~A. Brannan and W.~K. Hayman,
+\emph{Research problems in complex analysis},
+Bull.\ London Math.\ Soc.\ \textbf{21} (1989), no.~1, 1--35.
+
+\bibitem{Duren1965}
+P.~L. Duren,
+\emph{Smoothness of functions generated by Riesz products},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{16} (1965), 1263--1268.
+
+\bibitem{Duren1970}
+P.~L. Duren,
+\emph{Theory of $H^p$ Spaces},
+Pure and Applied Mathematics, Vol.~38, Academic Press, New York--London, 1970.
+
+\bibitem{DSS1966}
+P.~L. Duren, H.~S. Shapiro, and A.~L. Shields,
+\emph{Singular measures and domains not of Smirnov type},
+Duke Math.\ J.\ \textbf{33} (1966), 247--254.
+
+\bibitem{GoelExpanded}
+D.~Goel,
+\emph{Resolution of Holland's (1977, 1984) problems on Bloch functions and singular Zygmund measures, and other miscellanea},
+companion expanded preprint, 2026; \url{https://doi.org/10.5281/zenodo.24642945}
+
+\bibitem{Hayman1967}
+W.~K. Hayman,
+\emph{Research Problems in Function Theory},
+The Athlone Press, University of London, 1967.
+
+\bibitem{HL19}
+W.~K. Hayman and E.~F. Lingham,
+\emph{Research Problems in Function Theory: Fiftieth Anniversary Edition},
+Problem Books in Mathematics, Springer, Cham, 2019; DOI \url{https://doi.org/10.1007/978-3-030-25165-9} and preprint \url{https://arxiv.org/abs/1809.07200}
+
+\bibitem{Herglotz1911}
+G.~Herglotz,
+\emph{\"Uber Potenzreihen mit positivem, reellen Teil im Einheitskreis},
+Ber.\ Verh.\ K\"onigl.\ S\"achs.\ Ges.\ Wiss.\ Leipzig Math.-Phys.\ Kl.\ \textbf{63} (1911), 501--511.
+
+\bibitem{Holland1973}
+F.~Holland,
+\emph{The extreme points of a class of functions with positive real part},
+Math.\ Ann.\ \textbf{202} (1973), 85--87.
+
+\bibitem{HollandTwomey1976}
+F.~Holland and J.~B. Twomey,
+\emph{Fourier--Stieltjes series of measures in Zygmund's class $\Lambda_*$},
+Proc.\ Roy.\ Irish Acad.\ Sect.\ A \textbf{76} (1976), no.~26, 289--299.
+
+\bibitem{Kahane1969}
+J.-P. Kahane,
+\emph{Trois notes sur les ensembles parfaits lin\'eaires},
+Enseign.\ Math.\ (2) \textbf{15} (1969), 185--192.
+
+\bibitem{Ohrysko2026}
+P.~Ohrysko,
+\emph{Fourier--Stieltjes palettes on compact abelian groups},
+preprint (November 2026), \url{https://arxiv.org/abs/2611.21340}
+
+\bibitem{Piranian1966}
+G.~Piranian,
+\emph{Two monotonic, singular, uniformly almost smooth functions},
+Duke Math.\ J.\ \textbf{33} (1966), 255--262.
+
+\bibitem{Pommerenke1970}
+Ch.~Pommerenke,
+\emph{On Bloch functions},
+J.~London Math.\ Soc.\ (2) \textbf{2} (1970), 689--695.
+
+\bibitem{Shapiro1968}
+H.~S. Shapiro,
+\emph{Monotonic singular functions of high smoothness},
+Michigan Math.\ J.\ \textbf{15} (1968), 265--275.
+
+\bibitem{Zygmund1945}
+A.~Zygmund,
+\emph{Smooth functions},
+Duke Math.\ J.\ \textbf{12} (1945), 47--76.
+
+\bibitem{Zygmund1959}
+A.~Zygmund,
+\emph{Trigonometric Series}, Vols.~I and~II, 2nd ed.,
+Cambridge University Press, Cambridge, 1959.
+
+\end{thebibliography}
+
+\end{document}
