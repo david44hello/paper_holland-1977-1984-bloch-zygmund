@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 22:30:21 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `3c20b8c3dd98cdfc1fe8128c5d55642a24dbe43f46d280e52fed17b088efe2a9`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 22:30:20 UTC** (signed by DigiCert, serial `0x6075298D7F98F6935D6A4A0672A0D552`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 22:30 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981359 at 2026-12-23 23:27:11 UTC** (block hash `000000000000000000013ff9104d6d3d62bdad9e7420d5fb944ae2939bc87a40`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `3c20b8c3dd98cdfc1fe8128c5d55642a24dbe43f46d280e52fed17b088efe2a9`) at **`2026-12-23 22:30:20 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_Holland_1977_1984_Bloch_Zygmund_expanded_v2.pdf.tsr` certifies `Goel_Holland_1977_1984_Bloch_Zygmund_expanded_v2.pdf` (SHA-256 `7908a2dc8ecc650cc14c3fd0d3e25bd33f3ce85ac36dbca9aa275ddfa89d98af`) at **`2026-12-23 22:30:20 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `3c20b8c3dd98cdfc1fe8128c5d55642a24dbe43f46d280e52fed17b088efe2a9`) — **Pending Bitcoin confirmation — submitted 2026-12-23 22:30 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_Holland_1977_1984_Bloch_Zygmund_expanded_v2.pdf.ots` certifies `Goel_Holland_1977_1984_Bloch_Zygmund_expanded_v2.pdf` (SHA-256 `7908a2dc8ecc650cc14c3fd0d3e25bd33f3ce85ac36dbca9aa275ddfa89d98af`) — **Pending Bitcoin confirmation — submitted 2026-12-23 22:30 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `3c20b8c3dd98cdfc1fe8128c5d55642a24dbe43f46d280e52fed17b088efe2a9`) — **Confirmed in Bitcoin block #981359 at `2026-12-23 23:27:11 UTC`** (block `000000000000000000013ff9104d6d3d62bdad9e7420d5fb944ae2939bc87a40`).
+- **OpenTimestamps (`.ots`):** `Goel_Holland_1977_1984_Bloch_Zygmund_expanded_v2.pdf.ots` certifies `Goel_Holland_1977_1984_Bloch_Zygmund_expanded_v2.pdf` (SHA-256 `7908a2dc8ecc650cc14c3fd0d3e25bd33f3ce85ac36dbca9aa275ddfa89d98af`) — **Confirmed in Bitcoin block #981359 at `2026-12-23 23:27:11 UTC`** (block `000000000000000000013ff9104d6d3d62bdad9e7420d5fb944ae2939bc87a40`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25582408
